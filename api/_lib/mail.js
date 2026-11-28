@@ -61,7 +61,7 @@ export function createTransporter() {
 }
 
 /** Email an enquiry to the firm's inbox (never to the visitor). */
-export async function sendFirmEnquiry({ source, name, phone, email, area, message, language, transcript }) {
+export async function sendFirmEnquiry({ source, name, phone, email, area, message, language, transcript, ref }) {
   const toEmail = normalize(process.env.INQUIRY_TO_EMAIL || process.env.SMTP_USER)
   const ccEmail = normalize(process.env.INQUIRY_CC_EMAIL)
   const { transporter, smtpUser } = createTransporter()
@@ -74,6 +74,7 @@ export async function sendFirmEnquiry({ source, name, phone, email, area, messag
 
   const receivedAt = new Date().toLocaleString('en-US', { timeZone: 'Asia/Karachi' })
   const rows = [
+    ...(ref ? [['Reference', ref]] : []),
     ['Source', source],
     ['Name', name],
     ['Phone', phone || 'Not provided'],
@@ -113,7 +114,7 @@ export async function sendFirmEnquiry({ source, name, phone, email, area, messag
     to: toEmail,
     cc: ccEmail || undefined,
     replyTo: email || undefined,
-    subject: `New ${source} Enquiry - ${name} (${area || 'General'})`,
+    subject: `New ${source} Enquiry${ref ? ` [${ref}]` : ''} - ${name} (${area || 'General'})`,
     text,
     html,
   })
