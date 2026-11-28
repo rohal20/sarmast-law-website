@@ -455,7 +455,7 @@ export const siteConfig = {
       'Competitive compensation aligned with experience',
       'Structured onboarding and role-specific training',
       'Meaningful involvement in active litigation files',
-      'Professional, well-equipped office on Altaf Hussain Road',
+      'Professional, well-equipped office at Land Mark Plaza, I.I. Chundrigar Road',
     ],
     openings: [
       {
@@ -464,7 +464,7 @@ export const siteConfig = {
         location: 'Karachi Office',
         icon: 'admin',
         summary:
-          'We are looking for a polished, organized receptionist to be the first point of contact for clients, counsel, and visitors at our Hussain Trade Centre office.',
+          'We are looking for a polished, organized receptionist to be the first point of contact for clients, counsel, and visitors at our Land Mark Plaza office on I.I. Chundrigar Road.',
         responsibilities: [
           'Greet clients and visitors with professionalism and discretion',
           'Manage incoming calls, messages, and appointment scheduling',
