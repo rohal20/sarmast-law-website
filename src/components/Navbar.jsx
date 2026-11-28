@@ -178,15 +178,18 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Fixed 4rem bar, items centred. The old bottom-only padding (pb-2.5/3.5,
+          no top padding) pushed everything ~8px above centre and left an empty
+          strip under the logo and links. Safe-area inset is added on top. */}
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 md:px-12 min-h-[4rem] transition-all duration-300
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 md:px-12 box-content h-16 transition-[background-color,border-color,backdrop-filter] duration-300
           pt-[env(safe-area-inset-top,0px)]
           ${scrolled
-            ? 'pb-2.5 bg-[rgba(10,10,8,0.98)] border-b border-[rgba(201,168,76,0.18)] backdrop-blur-xl nav-glass-scrolled'
-            : 'pb-3.5 bg-[rgba(10,10,8,0.85)] border-b border-[rgba(201,168,76,0.12)] backdrop-blur-md'
+            ? 'bg-[rgba(10,10,8,0.98)] border-b border-[rgba(201,168,76,0.18)] backdrop-blur-xl nav-glass-scrolled'
+            : 'bg-[rgba(10,10,8,0.85)] border-b border-[rgba(201,168,76,0.12)] backdrop-blur-md'
           }`}
       >
         <div className="flex items-center self-center shrink-0 min-h-[2.75rem]">
