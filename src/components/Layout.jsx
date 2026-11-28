@@ -7,6 +7,7 @@ import ScrollProgress from './ScrollProgress'
 import LuxuryBackdrop from './LuxuryBackdrop'
 import ScrollAmbientShapes from './ScrollAmbientShapes'
 import MagneticButtons from './MagneticButtons'
+import FloatingContact from './FloatingContact'
 
 export default function Layout() {
   const location = useLocation()
@@ -66,6 +67,7 @@ export default function Layout() {
           </AnimatePresence>
         </main>
         <Footer />
+        <FloatingContact />
       </div>
     </div>
   )

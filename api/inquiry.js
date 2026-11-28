@@ -121,7 +121,7 @@ function buildAutoReplyHtml({ firstName, area, message, phoneDisplay, replyEmail
                 Sarmast Law Associates
               </p>
               <p style="margin:0;font-size:12px;line-height:1.7;color:#8A8270;">
-                Suit No. 703, 7th Floor, Land Mark Plaza<br />
+                Suite No. 703, 7th Floor, Land Mark Plaza<br />
                 Opposite Jang Press, I.I Chundrigar Road<br />
                 Karachi, Sindh, Pakistan<br />
                 <a href="mailto:${safeEmail}" style="color:#C9A84C;text-decoration:none;">${safeEmail}</a>
@@ -342,7 +342,7 @@ export default async function handler(req, res) {
         '',
         'With regards,',
         'Sarmast Law Associates',
-        'Suit No. 703, 7th Floor, Land Mark Plaza, Karachi',
+        'Suite No. 703, 7th Floor, Land Mark Plaza, Karachi',
       ].join('\n')
 
       await transporter.sendMail({

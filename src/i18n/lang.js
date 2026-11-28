@@ -2,7 +2,7 @@
 //   ?lang=ur / ?lang=en in the URL (also remembered), else the saved choice,
 //   else English. Switching language reloads the page so every module —
 //   including text computed at import time — picks up the new language.
-import { ui } from './ur'
+import { ui } from './ur.js'
 
 const STORAGE_KEY = 'sla-lang'
 const SUPPORTED = ['en', 'ur']

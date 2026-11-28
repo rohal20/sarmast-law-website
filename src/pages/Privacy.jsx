@@ -51,6 +51,11 @@ export default function Privacy() {
                 which does not use cookies.
               </p>
               <p>
+                If you use the chat assistant, your messages are processed by our AI provider (Anthropic) to generate
+                replies. If you ask for a consultation through the chat, your details and a copy of the conversation are
+                sent to our team so an advocate can contact you. Please do not share sensitive information in the chat.
+              </p>
+              <p>
                 We may disclose information if required by law or to protect our rights, clients, or the integrity of
                 our systems.
               </p>

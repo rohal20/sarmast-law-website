@@ -1,10 +1,32 @@
-import { isUrdu, deepMerge } from './i18n/lang'
-import { configUr } from './i18n/ur'
+import { isUrdu, deepMerge } from './i18n/lang.js'
+import { configUr } from './i18n/ur.js'
 
 export const siteConfig = {
   firmName: 'Sarmast Law Associates',
   tagline: 'Modern counsel. Courtroom-ready advocacy.',
   founded: 2005,
+  // WhatsApp button. `number` is the default chat (international format, no +).
+  // To send a practice area straight to a specialist, put their WhatsApp
+  // number against the area's number in `byArea`, e.g. '01': '923001234567'.
+  whatsapp: {
+    number: '923332132578',
+    display: '0333-2132578',
+    byArea: {
+      '01': null, // Taxation Law
+      '02': null, // Corporate Law
+      '03': null, // Administrative Law
+      '04': null, // Alternate Dispute Resolution
+      '05': null, // Banking
+      '06': null, // Constitutional Law
+      '07': null, // Family Law
+      '08': null, // Human Rights
+      '09': null, // Litigation Matters
+      '10': null, // NAB Matters
+      '11': null, // IPO Registration
+      '12': null, // Civil & Criminal
+      '13': null, // Labour Laws
+    },
+  },
   location: {
     city: 'Karachi',
     region: 'Sindh',
@@ -676,6 +698,9 @@ export const siteConfig = {
       'This website is for general information only and does not constitute legal advice. Viewing or contacting us does not create an attorney-client relationship.',
   },
 }
+
+// Keep the English practice-area names (used in enquiry emails to the firm).
+siteConfig.practiceAreas.forEach((p) => { p.titleEn = p.title })
 
 // Urdu: overlay translated content before any component reads the config.
 if (isUrdu) deepMerge(siteConfig, configUr)
