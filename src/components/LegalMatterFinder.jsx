@@ -6,6 +6,7 @@ import { scrollToContact, setContactPrefill } from '../utils/contactPrefill'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { clipStaggerReveal } from '../utils/gsap/effects'
 import { wrapRevealBlock, revealBlock } from '../utils/gsap/text'
+import { t } from '../i18n/lang'
 
 const practiceAreas = siteConfig.practiceAreas
 
@@ -66,7 +67,7 @@ export default function LegalMatterFinder({ onHighlight, onLearnMore }) {
     if (!active) return
     setContactPrefill({
       area: active.area,
-      message: `I need assistance regarding: ${active.prompt}.`,
+      message: `${t('I need assistance regarding:')} ${active.prompt}.`,
     })
     scrollToContact()
   }
@@ -103,14 +104,14 @@ export default function LegalMatterFinder({ onHighlight, onLearnMore }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder="Search your legal issue — e.g. tax notice, custody, FIR…"
-          aria-label="Search practice areas"
+          placeholder={t('Search your legal issue — e.g. tax notice, custody, FIR…')}
+          aria-label={t('Search practice areas')}
           className="w-full bg-[#0A0A08] border border-[rgba(201,168,76,0.25)] pl-10 pr-10 py-3 text-[0.86rem] sm:text-[0.86rem] text-parchment placeholder:text-[#8A8270]/80 focus:border-[#C9A84C] focus:outline-none focus:shadow-[0_0_0_3px_rgba(201,168,76,0.12)] transition-all"
         />
         {query && (
           <button
             type="button"
-            aria-label="Clear search"
+            aria-label={t('Clear search')}
             onClick={() => setQuery('')}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8270] hover:text-[#C9A84C] transition-colors cursor-pointer"
           >
@@ -148,14 +149,14 @@ export default function LegalMatterFinder({ onHighlight, onLearnMore }) {
               </div>
             ) : (
               <p className="text-[0.78rem] text-[#8A8270] leading-relaxed px-1">
-                No direct match. Pick a common situation below, or describe it in the enquiry form.
+                {t('No direct match. Pick a common situation below, or describe it in the enquiry form.')}
               </p>
             )}
           </motion.div>
         )}
       </AnimatePresence>
 
-      <p className="text-[0.62rem] tracking-[0.18em] uppercase text-[#8A8270]/70 mb-2.5">Or pick a common situation</p>
+      <p className="text-[0.62rem] tracking-[0.18em] uppercase text-[#8A8270]/70 mb-2.5">{t('Or pick a common situation')}</p>
 
       <div className="gsap-finder-chips relative flex flex-wrap gap-2 sm:gap-2.5">
         {finder.scenarios.map((scenario) => {
@@ -190,7 +191,7 @@ export default function LegalMatterFinder({ onHighlight, onLearnMore }) {
               <div className="flex items-start gap-3">
                 <Sparkles size={14} className="text-[#C9A84C] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-[0.62rem] tracking-[0.18em] uppercase text-[#8A8270]">Recommended area</p>
+                  <p className="text-[0.62rem] tracking-[0.18em] uppercase text-[#8A8270]">{t('Recommended area')}</p>
                   <p className="font-display text-[1.15rem] text-parchment mt-0.5">{active.area}</p>
                 </div>
               </div>
@@ -200,14 +201,14 @@ export default function LegalMatterFinder({ onHighlight, onLearnMore }) {
                   onClick={openPractice}
                   className="min-h-[44px] text-[0.68rem] sm:text-[0.64rem] tracking-[0.14em] sm:tracking-[0.18em] uppercase px-4 py-3 sm:py-2.5 border border-[rgba(201,168,76,0.3)] text-[#8A8270] hover:text-[#C9A84C] hover:border-[rgba(201,168,76,0.55)] transition-colors bg-transparent cursor-pointer flex-1 sm:flex-none"
                 >
-                  Read more
+                  {t('Read more')}
                 </button>
                 <button
                   type="button"
                   onClick={bookConsultation}
                   className="btn-gold inline-flex items-center justify-center gap-2 !px-5 !py-3 sm:!py-2.5 !text-[0.68rem] sm:!text-[0.64rem] flex-1 sm:flex-none min-h-[44px]"
                 >
-                  Book on this matter <ArrowRight size={12} />
+                  {t('Book on this matter')} <ArrowRight size={12} />
                 </button>
               </div>
             </div>

@@ -5,6 +5,7 @@ import FirmBrand from '../components/FirmBrand'
 import { navigateToHomeSection } from '../components/HomeSectionLink'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { clipStaggerReveal } from '../utils/gsap/effects'
+import { t } from '../i18n/lang'
 
 export default function Footer() {
   const ref = useRef(null)
@@ -52,21 +53,21 @@ export default function Footer() {
               </a>
             </p>
             <p className="text-[0.66rem] tracking-[0.18em] uppercase">
-              Hours: {siteConfig.contact.hours}
+              {t('Hours:')} {siteConfig.contact.hours}
             </p>
           </div>
         </div>
 
         <div className="gsap-footer-col md:col-span-3">
-          <p className="text-[0.66rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Quick Links</p>
+          <p className="text-[0.66rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">{t('Quick Links')}</p>
           <div className="flex flex-col">
             {[
-              { label: 'Practice Areas', href: '/#practice', section: 'practice' },
-              { label: 'About', href: '/about' },
-              { label: 'Our Team', href: '/#team', section: 'team' },
-              { label: 'Insights', href: '/insights' },
-              { label: 'Careers', href: '/careers' },
-              { label: 'Contact', href: '/#contact', section: 'contact' },
+              { label: t('Practice Areas'), href: '/#practice', section: 'practice' },
+              { label: t('About'), href: '/about' },
+              { label: t('Our Team'), href: '/#team', section: 'team' },
+              { label: t('Insights'), href: '/insights' },
+              { label: t('Careers'), href: '/careers' },
+              { label: t('Contact'), href: '/#contact', section: 'contact' },
             ].map(l => (
               <a
                 key={l.href}
@@ -85,12 +86,12 @@ export default function Footer() {
         </div>
 
         <div className="gsap-footer-col md:col-span-4">
-          <p className="text-[0.66rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Legal</p>
+          <p className="text-[0.66rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">{t('Legal')}</p>
           <div className="flex flex-col">
             {[
-              { label: 'Privacy Policy', href: '/privacy' },
-              { label: 'Terms of Use', href: '/terms' },
-              { label: 'Disclaimer', href: '/disclaimer' },
+              { label: t('Privacy Policy'), href: '/privacy' },
+              { label: t('Terms of Use'), href: '/terms' },
+              { label: t('Disclaimer'), href: '/disclaimer' },
             ].map(l => (
               <a
                 key={l.href}
@@ -116,14 +117,14 @@ export default function Footer() {
       <div className="gsap-footer-bar border-t border-[rgba(201,168,76,0.12)]">
         <div className="px-5 sm:px-8 md:px-16 py-6 flex flex-col md:flex-row gap-3 md:gap-6 items-start md:items-center justify-between pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <p className="text-[0.66rem] tracking-[0.12em] text-[#8A8270]">
-            © {new Date().getFullYear()} {siteConfig.firmName}. All rights reserved.
+            © {new Date().getFullYear()} {siteConfig.firmName}. {t('All rights reserved.')}
           </p>
           <div className="flex items-center gap-4 text-[0.66rem] tracking-[0.14em] uppercase">
-            <a className="hover-link text-[#8A8270] no-underline py-1" href="/privacy">Privacy</a>
+            <a className="hover-link text-[#8A8270] no-underline py-1" href="/privacy">{t('Privacy')}</a>
             <span className="text-[#8A8270]/70">·</span>
-            <a className="hover-link text-[#8A8270] no-underline py-1" href="/terms">Terms</a>
+            <a className="hover-link text-[#8A8270] no-underline py-1" href="/terms">{t('Terms')}</a>
             <span className="text-[#8A8270]/70">·</span>
-            <a className="hover-link text-[#8A8270] no-underline py-1" href="/disclaimer">Disclaimer</a>
+            <a className="hover-link text-[#8A8270] no-underline py-1" href="/disclaimer">{t('Disclaimer')}</a>
           </div>
         </div>
       </div>

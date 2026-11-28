@@ -1,3 +1,6 @@
+import { isUrdu, deepMerge } from './i18n/lang'
+import { configUr } from './i18n/ur'
+
 export const siteConfig = {
   firmName: 'Sarmast Law Associates',
   tagline: 'Modern counsel. Courtroom-ready advocacy.',
@@ -674,3 +677,5 @@ export const siteConfig = {
   },
 }
 
+// Urdu: overlay translated content before any component reads the config.
+if (isUrdu) deepMerge(siteConfig, configUr)

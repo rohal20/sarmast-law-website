@@ -42,7 +42,8 @@ export default function Ticker() {
       <div
         className="gsap-ticker-glow pointer-events-none absolute inset-0 bg-gradient-to-r from-[rgba(201,168,76,0.04)] via-transparent to-[rgba(44,185,168,0.04)] origin-center"
       />
-      <div className="overflow-hidden w-full max-w-full">
+      {/* dir="ltr": the marquee maths assumes left-to-right flow (Urdu words still render RTL inside). */}
+      <div dir="ltr" className="overflow-hidden w-full max-w-full">
         <div
           className="gsap-ticker-track flex whitespace-nowrap animate-ticker w-max max-w-none will-change-transform"
           style={{ animationDuration: '38s' }}

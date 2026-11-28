@@ -12,6 +12,7 @@ import { scrubParallax } from '../utils/gsap/scroll'
 import { clipStaggerReveal, isMobileViewport } from '../utils/gsap/effects'
 import { scrubSpin } from '../utils/gsap/pin'
 import { bindButtonPress } from '../utils/gsap/ui'
+import { t, isUrdu } from '../i18n/lang'
 
 const practices = siteConfig.practiceAreas
 const COLS = 3
@@ -52,7 +53,7 @@ function PracticeModal({ practice, onClose }) {
     <>
       <button
         type="button"
-        aria-label="Close modal"
+        aria-label={t('Close modal')}
         className="absolute inset-0 z-0 bg-black/90"
         onClick={() => {
           if (!backdropReadyRef.current) return
@@ -77,7 +78,7 @@ function PracticeModal({ practice, onClose }) {
         <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-[30px] pt-6 sm:pt-[26px] pb-4">
           <div className="flex items-center gap-2 text-[0.66rem] tracking-[0.26em] uppercase text-[#C9A84C] mb-2.5">
             <span className="block w-[22px] h-px bg-[#C9A84C]" />
-            Practice Area
+            {t('Practice Area')}
           </div>
 
           <h3
@@ -94,7 +95,7 @@ function PracticeModal({ practice, onClose }) {
 
           <div className="grid sm:grid-cols-2 gap-2.5">
             <div className="border border-[rgba(201,168,76,0.2)] px-4 py-4">
-              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">Highlights</p>
+              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">{t('Highlights')}</p>
               <ul className="space-y-2">
                 {(lm.highlights || []).map((h) => (
                   <li key={h} className="flex items-start gap-2 text-[0.72rem] leading-[1.65] text-[#8A8270]">
@@ -106,7 +107,7 @@ function PracticeModal({ practice, onClose }) {
             </div>
 
             <div className="border border-[rgba(201,168,76,0.2)] px-4 py-4">
-              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">What You Get</p>
+              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">{t('What You Get')}</p>
               <ul className="space-y-2">
                 {(lm.whatYouGet || []).map((h) => (
                   <li key={h} className="flex items-start gap-2 text-[0.72rem] leading-[1.65] text-[#8A8270]">
@@ -124,7 +125,11 @@ function PracticeModal({ practice, onClose }) {
           <div className="pointer-events-none absolute -top-10 left-0 right-0 h-10 bg-gradient-to-t from-[#0D0C0A] to-transparent" />
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <p className="text-[0.78rem] sm:text-[0.68rem] text-[#8A8270] leading-relaxed">
-              Interested in <span className="text-parchment">{practice.title}</span>? Speak with our team.
+              {isUrdu ? (
+                <><span className="text-parchment">{practice.title}</span> میں دلچسپی ہے؟ ہماری ٹیم سے بات کریں۔</>
+              ) : (
+                <>Interested in <span className="text-parchment">{practice.title}</span>? Speak with our team.</>
+              )}
             </p>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <HomeSectionLink
@@ -132,14 +137,14 @@ function PracticeModal({ practice, onClose }) {
                 onClick={onClose}
                 className="inline-flex items-center justify-center min-h-[44px] text-[0.76rem] sm:text-[0.66rem] tracking-[0.16em] uppercase font-semibold px-5 py-3 sm:py-2.5 bg-[#C9A84C] text-[#0A0A08] no-underline hover:bg-[#E8C97A] transition-colors flex-1 sm:flex-none"
               >
-                Book a Consultation
+                {t('Book a Consultation')}
               </HomeSectionLink>
               <button
                 type="button"
                 onClick={onClose}
                 className="min-h-[44px] text-[0.76rem] sm:text-[0.66rem] tracking-[0.16em] uppercase px-5 py-3 sm:py-2.5 bg-transparent text-parchment border border-parchment/30 hover:border-parchment/70 transition-colors cursor-pointer flex-1 sm:flex-none"
               >
-                Close
+                {t('Close')}
               </button>
             </div>
           </div>
@@ -201,7 +206,7 @@ function PracticeCard({ practice, index, onLearnMore, highlighted }) {
         {practice.title}
         {practice.core && (
           <span className="text-[0.6rem] tracking-[0.1em] font-normal px-1.5 py-0.5 bg-[rgba(201,168,76,0.12)] text-[#C9A84C] border border-[rgba(201,168,76,0.35)] whitespace-nowrap">
-            Core Practice
+            {t('Core Practice')}
           </span>
         )}
       </h3>
@@ -216,9 +221,9 @@ function PracticeCard({ practice, index, onLearnMore, highlighted }) {
         <span className="w-5 h-px hidden sm:block transition-all duration-400 group-hover:w-8"
           style={{ background: 'linear-gradient(90deg, #C9A84C, #2CB9A8)' }}
         />
-        <span className="sm:hidden text-[#8A8270]/80 group-hover:text-[#C9A84C] transition-colors">Tap for details</span>
+        <span className="sm:hidden text-[#8A8270]/80 group-hover:text-[#C9A84C] transition-colors">{t('Tap for details')}</span>
         <span className="hidden sm:inline-flex items-center gap-1.5">
-          Read More
+          {t('Read More')}
           <span className="read-arrow">→</span>
         </span>
       </div>
@@ -268,8 +273,8 @@ export default function Practice() {
       <PracticeAmbient />
 
       <div className="relative z-[1]">
-        <SectionHeader label="What We Do" index="01">
-          Areas of <em className="italic text-[#C9A84C]">Legal Practice</em>
+        <SectionHeader label={t('What We Do')} index="01">
+          {t('Areas of')} <em className="italic text-[#C9A84C]">{t('Legal Practice')}</em>
         </SectionHeader>
 
         <p className="gsap-practice-intro text-[0.88rem] leading-[1.7] text-[#8A8270] max-w-[540px] -mt-6 md:-mt-8 mb-8 md:mb-7">

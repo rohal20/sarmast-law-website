@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion'
 import { siteConfig } from '../siteConfig'
 import { scrollToSection } from '../utils/scrollToSection'
+import { t } from '../i18n/lang'
 
 const sections = [
-  { id: 'practice', label: 'Practice' },
-  { id: siteConfig.courtBulletin.sectionId, label: 'Results' },
-  { id: 'team', label: 'Team' },
-  { id: siteConfig.clients.sectionId, label: 'Clients' },
-  { id: siteConfig.clientJourney.sectionId, label: 'Process' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'practice', label: t('Practice') },
+  { id: siteConfig.courtBulletin.sectionId, label: t('Results') },
+  { id: 'team', label: t('Team') },
+  { id: siteConfig.clients.sectionId, label: t('Clients') },
+  { id: siteConfig.clientJourney.sectionId, label: t('Process') },
+  { id: 'contact', label: t('Contact') },
 ]
 
 export default function FloatingSectionNav() {
@@ -48,7 +49,7 @@ export default function FloatingSectionNav() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 20 }}
           transition={{ duration: 0.35 }}
-          aria-label="Page sections"
+          aria-label={t('Page sections')}
           className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4"
         >
           {sections.map(s => (

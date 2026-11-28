@@ -9,6 +9,7 @@ import { bindButtonPress } from '../utils/gsap/ui'
 import { counterReveal } from '../utils/gsap/effects'
 import { clipWipe } from '../utils/gsap/scroll'
 import { pinElement, scrubDrawLine } from '../utils/gsap/pin'
+import { t } from '../i18n/lang'
 
 const bulletin = siteConfig.courtBulletin
 
@@ -66,7 +67,7 @@ function BulletinCard({ item, index }) {
             rel="noopener noreferrer"
             className="text-[#5EC4B8] no-underline hover-link inline-block mt-1 sm:mt-0 sm:inline"
           >
-            {item.readMoreUrl.toLowerCase().endsWith('.pdf') ? 'View / Download PDF' : 'Read more'}
+            {item.readMoreUrl.toLowerCase().endsWith('.pdf') ? t('View / Download PDF') : t('Read more')}
           </a>
         )}
       </p>
@@ -95,7 +96,7 @@ function BulletinPauseButton({ paused, onToggle }) {
       className="mt-3 sm:mt-4 inline-flex items-center gap-2 min-h-[44px] text-[0.66rem] tracking-[0.16em] uppercase text-[#8A8270] hover:text-[#C9A84C] transition-colors cursor-pointer bg-transparent border-none px-1"
     >
       {paused ? <Play size={14} /> : <Pause size={14} />}
-      {paused ? 'Resume feed' : 'Pause feed'}
+      {paused ? t('Resume feed') : t('Pause feed')}
     </button>
   )
 }
@@ -243,7 +244,7 @@ export default function CourtBulletin() {
               <div className="flex items-center gap-2 mb-4">
                 <Gavel size={14} className="text-[#C9A84C]" />
                 <span className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] font-medium">
-                  Superior Court Registry
+                  {t('Superior Court Registry')}
                 </span>
               </div>
 
@@ -257,7 +258,7 @@ export default function CourtBulletin() {
               </div>
 
               <p className="text-[0.78rem] leading-[1.8] text-[#A89F8C]">
-                Reported judgments from the Sindh High Court, Appellate Tribunal, and Federal Tax Ombudsman - available as PDF.
+                {t('Reported judgments from the Sindh High Court, Appellate Tribunal, and Federal Tax Ombudsman - available as PDF.')}
               </p>
             </div>
           </div>
@@ -271,7 +272,7 @@ export default function CourtBulletin() {
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C9A84C]" />
               </span>
               <span className="text-[0.64rem] sm:text-[0.66rem] tracking-[0.24em] uppercase text-[#C9A84C] font-medium">
-                Judgments News
+                {t('Judgments News')}
               </span>
             </div>
 

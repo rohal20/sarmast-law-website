@@ -1,6 +1,7 @@
 import FadeIn from '../components/FadeIn'
 import HomeSectionLink from '../components/HomeSectionLink'
 import { siteConfig } from '../siteConfig'
+import { t } from '../i18n/lang'
 
 function Section({ title, children }) {
   return (
@@ -17,7 +18,7 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections }) {
   return (
     <div className="px-8 md:px-16 py-16">
       <FadeIn>
-        <div className="section-label">Legal</div>
+        <div className="section-label">{t('Legal')}</div>
         <h1 className="font-display text-[2.6rem] md:text-[3.2rem] font-light leading-[1.1] mb-4">
           {title.split(' ').slice(0, -1).join(' ')}{' '}
           <em className="italic text-[#C9A84C]">{title.split(' ').slice(-1)}</em>
@@ -45,7 +46,7 @@ export default function LegalPage({ title, subtitle, lastUpdated, sections }) {
           </p>
           <div className="mt-4">
             <HomeSectionLink section="contact" className="btn-outline">
-              Contact us
+              {t('Contact us')}
             </HomeSectionLink>
           </div>
         </div>

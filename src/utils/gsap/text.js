@@ -1,5 +1,10 @@
+// Urdu is cursive: wrapping letters in separate spans breaks the joins, and
+// Nastaliq glyphs overflow tight masks. Skip splitting / masking for Urdu.
+const isRtlUrdu = () => typeof document !== 'undefined' && document.documentElement.lang === 'ur'
+
 /** Split visible text into word spans for stagger reveals (no SplitText plugin needed). */
 export function splitWords(element, className = 'gsap-word') {
+  if (isRtlUrdu()) return []
   if (!element || element.dataset.gsapSplit === 'true') {
     return element?.querySelectorAll(`.${className}-inner`) || []
   }
@@ -25,6 +30,7 @@ export function splitWords(element, className = 'gsap-word') {
  * whole headline. Returns the inner char spans for animation.
  */
 export function splitChars(element, className = 'gsap-char') {
+  if (isRtlUrdu()) return []
   if (!element || element.dataset.gsapChars === 'true') {
     return element?.querySelectorAll(`.${className}-inner`) || []
   }
@@ -80,7 +86,8 @@ export function splitChars(element, className = 'gsap-char') {
 }
 
 export function revealChars(gsap, targets, options = {}) {
-  if (!targets?.length) return null
+  // Empty (e.g. Urdu, not split): return a no-op so timeline.add() stays valid.
+  if (!targets?.length) return gsap.to({}, { duration: 0 })
   return gsap.from(targets, {
     yPercent: 120,
     opacity: 0,
@@ -102,12 +109,13 @@ export function wrapRevealBlock(element, className = 'gsap-block') {
 
   const html = element.innerHTML
   element.dataset.gsapWrap = 'true'
-  element.innerHTML = `<span class="${className}" style="display:block;overflow:hidden"><span class="${className}-inner" style="display:block;will-change:transform">${html}</span></span>`
+  const overflow = isRtlUrdu() ? 'visible' : 'hidden'
+  element.innerHTML = `<span class="${className}" style="display:block;overflow:${overflow}"><span class="${className}-inner" style="display:block;will-change:transform">${html}</span></span>`
   return element.querySelector(`.${className}-inner`)
 }
 
 export function revealWords(gsap, targets, options = {}) {
-  if (!targets?.length) return null
+  if (!targets?.length) return gsap.to({}, { duration: 0 })
   return gsap.from(targets, {
     yPercent: 110,
     opacity: 0,

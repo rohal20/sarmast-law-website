@@ -3,6 +3,7 @@ import { useInView } from 'react-intersection-observer'
 import RevealCard from '../components/RevealCard'
 import HomeSectionLink from '../components/HomeSectionLink'
 import { siteConfig } from '../siteConfig'
+import { t } from '../i18n/lang'
 
 function Counter({ target, suffix = '' }) {
   const [count, setCount] = useState(0)
@@ -70,10 +71,10 @@ export default function About() {
             </div>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 sm:mt-10">
               <HomeSectionLink section="contact" className="btn-gold inline-block text-center">
-                Speak to an Attorney
+                {t('Speak to an Attorney')}
               </HomeSectionLink>
               <HomeSectionLink section="practice" className="btn-outline inline-block text-center">
-                Our Practice Areas
+                {t('Our Practice Areas')}
               </HomeSectionLink>
             </div>
           </div>

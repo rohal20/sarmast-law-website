@@ -5,6 +5,7 @@ import FadeIn from '../components/FadeIn'
 import HomeSectionLink from '../components/HomeSectionLink'
 import { insights } from '../content/insights'
 import { siteConfig } from '../siteConfig'
+import { t } from '../i18n/lang'
 
 export const formatDate = (iso) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -17,13 +18,12 @@ export default function Insights() {
   return (
     <div className="px-4 sm:px-8 md:px-16 py-14 sm:py-20">
       <FadeIn>
-        <div className="section-label">Insights</div>
+        <div className="section-label">{t('Insights')}</div>
         <h1 className="font-display text-[2.4rem] sm:text-[2.8rem] md:text-[3.4rem] font-light leading-[1.08] tracking-[-0.02em]">
-          Legal <em className="italic text-[#C9A84C]">Insights</em>
+          {t('Legal')} <em className="italic text-[#C9A84C]">{t('Insights')}</em>
         </h1>
         <p className="mt-5 text-[0.9rem] leading-[1.9] text-[#A89F8C] max-w-2xl">
-          Practical notes from our advocates on taxation, corporate and litigation matters in Pakistan —
-          written for clients, not for lawyers.
+          {t('Practical notes from our advocates on taxation, corporate and litigation matters in Pakistan — written for clients, not for lawyers.')}
         </p>
       </FadeIn>
 
@@ -39,7 +39,7 @@ export default function Insights() {
                   {a.category}
                 </span>
                 <span className="flex items-center gap-1.5 text-[0.66rem] tracking-[0.08em] text-[#8A8270]">
-                  <Clock size={12} /> {a.readMinutes} min read
+                  <Clock size={12} /> {a.readMinutes} {t('min read')}
                 </span>
               </div>
               <h2 className="mt-5 font-display text-[1.5rem] sm:text-[1.75rem] font-light leading-[1.2] text-parchment group-hover:text-[#E8D49A] transition-colors">
@@ -49,7 +49,7 @@ export default function Insights() {
               <div className="mt-6 pt-5 border-t border-[rgba(201,168,76,0.12)] flex items-center justify-between">
                 <span className="text-[0.66rem] tracking-[0.14em] uppercase text-[#8A8270]">{formatDate(a.date)}</span>
                 <span className="flex items-center gap-2 text-[0.66rem] tracking-[0.18em] uppercase text-[#C9A84C]">
-                  Read <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  {t('Read')} <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </div>
             </Link>
@@ -60,12 +60,12 @@ export default function Insights() {
       <FadeIn delay={0.1}>
         <div className="mt-6 sm:mt-8 border border-[rgba(201,168,76,0.18)] bg-[#111110] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
           <div>
-            <p className="text-[0.62rem] tracking-[0.2em] uppercase text-[#C9A84C]">Court Bulletin</p>
-            <p className="mt-2 font-display text-[1.35rem] font-light text-parchment">Reported judgments from our taxation practice</p>
-            <p className="mt-1 text-[0.84rem] text-[#8A8270]">Sindh High Court, Appellate Tribunal and Federal Tax Ombudsman decisions — available as PDF.</p>
+            <p className="text-[0.62rem] tracking-[0.2em] uppercase text-[#C9A84C]">{t('Court Bulletin')}</p>
+            <p className="mt-2 font-display text-[1.35rem] font-light text-parchment">{t('Reported judgments from our taxation practice')}</p>
+            <p className="mt-1 text-[0.84rem] text-[#8A8270]">{t('Sindh High Court, Appellate Tribunal and Federal Tax Ombudsman decisions — available as PDF.')}</p>
           </div>
           <HomeSectionLink section={siteConfig.courtBulletin.sectionId} className="btn-outline shrink-0 text-center">
-            View judgments
+            {t('View judgments')}
           </HomeSectionLink>
         </div>
       </FadeIn>

@@ -27,6 +27,8 @@ export default function FirmBrand({ size = 'nav', href, className = '', onClick 
       <a
         href={href}
         onClick={onClick}
+        lang="en"
+        dir="ltr"
         className={`${base} no-underline inline-flex items-center leading-none transition-[filter,opacity] duration-300 hover:brightness-110${size === 'nav' ? ' translate-y-[2px]' : ''}`}
       >
         <BrandText />
@@ -35,7 +37,7 @@ export default function FirmBrand({ size = 'nav', href, className = '', onClick 
   }
 
   return (
-    <span className={`${base} inline-flex items-center leading-none`}>
+    <span lang="en" dir="ltr" className={`${base} inline-flex items-center leading-none`}>
       <BrandText />
     </span>
   )

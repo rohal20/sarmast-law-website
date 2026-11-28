@@ -20,6 +20,7 @@ import { siteConfig } from '../siteConfig'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { clipWipe } from '../utils/gsap/scroll'
 import { bindPointerTilt } from '../utils/gsap/tilt'
+import { t } from '../i18n/lang'
 
 const valueIcons = [Shield, Scale, Landmark, Users]
 
@@ -151,7 +152,7 @@ function FirmTimeline({ milestones }) {
           <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-hidden">
             <div className="pointer-events-none absolute top-10 left-16 z-10 flex items-center gap-3 text-[0.62rem] tracking-[0.24em] uppercase text-[#8A8270]">
               <span className="w-8 h-px bg-[rgba(201,168,76,0.5)]" />
-              Scroll to travel two decades
+              {t('Scroll to travel two decades')}
             </div>
 
             <div
@@ -159,7 +160,8 @@ function FirmTimeline({ milestones }) {
               aria-hidden="true"
             />
 
-            <div ref={hzTrackRef} className="flex h-full items-center gap-12 pl-16 pr-[16vw] will-change-transform">
+            <div ref={hzTrackRef}
+              dir="ltr" className="flex h-full items-center gap-12 pl-16 pr-[16vw] will-change-transform">
               {milestones.map((item, i) => (
                 <article
                   key={item.year + item.title}
@@ -276,7 +278,7 @@ export default function About() {
               animate={reduce ? false : { opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="section-label">About the Firm</div>
+              <div className="section-label">{t('About the Firm')}</div>
               <h1 className="font-display text-[2.4rem] sm:text-[3rem] md:text-[3.6rem] font-light leading-[1.08] tracking-[-0.01em] text-parchment mb-5 sm:mb-6">
                 {about.headline.before}{' '}
                 <em className="italic text-[#C9A84C]">{about.headline.accent}</em>
@@ -310,8 +312,8 @@ export default function About() {
       <AboutSection />
 
       <section className="section-surface px-4 sm:px-8 md:px-16 py-14 sm:py-20 md:py-24 border-b border-[rgba(201,168,76,0.12)]">
-        <SectionHeader label="Our Principles" className="mb-10 md:mb-12">
-          How We <em className="italic text-[#C9A84C]">Practice Law</em>
+        <SectionHeader label={t('Our Principles')} className="mb-10 md:mb-12">
+          {t('How We')} <em className="italic text-[#C9A84C]">{t('Practice Law')}</em>
         </SectionHeader>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {about.values.map((item, i) => (
@@ -321,8 +323,8 @@ export default function About() {
       </section>
 
       <section className="px-4 sm:px-8 md:px-16 py-14 sm:py-20 md:py-24 border-b border-[rgba(201,168,76,0.12)] bg-[#0D0C0A]">
-        <SectionHeader label="Our Story" className="mb-10 md:mb-12">
-          Two Decades of <em className="italic text-[#C9A84C]">Advocacy</em>
+        <SectionHeader label={t('Our Story')} className="mb-10 md:mb-12">
+          {t('Two Decades of')} <em className="italic text-[#C9A84C]">{t('Advocacy')}</em>
         </SectionHeader>
         <FirmTimeline milestones={about.milestones} />
       </section>
@@ -330,11 +332,11 @@ export default function About() {
       <section className="section-surface px-4 sm:px-8 md:px-16 py-14 sm:py-20 md:py-24 border-b border-[rgba(201,168,76,0.12)]">
         <div className="grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-16 items-start">
           <RevealCard index={0} variant="left">
-            <SectionHeader label="Jurisdiction" className="mb-6">
-              Courts & <em className="italic text-[#C9A84C]">Forums</em>
+            <SectionHeader label={t('Jurisdiction')} className="mb-6">
+              {t('Courts &')} <em className="italic text-[#C9A84C]">{t('Forums')}</em>
             </SectionHeader>
             <p className="text-[0.86rem] sm:text-[0.88rem] leading-[1.9] text-[#8A8270] max-w-xl -mt-2">
-              SLA appears before courts, tribunals, and regulatory bodies across Pakistan - from trial courts to the superior judiciary.
+              {t('SLA appears before courts, tribunals, and regulatory bodies across Pakistan - from trial courts to the superior judiciary.')}
             </p>
             <div className="flex flex-wrap gap-2.5 mt-6">
               {about.forums.map(forum => (
@@ -350,7 +352,7 @@ export default function About() {
 
           <RevealCard index={1} variant="right">
             <div className="hover-luxe-card border border-[rgba(201,168,76,0.22)] bg-[#0D0C0A] p-5 sm:p-7">
-              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Practice Coverage</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">{t('Practice Coverage')}</p>
               <div className="grid grid-cols-2 gap-2.5">
                 {about.fields.map(field => (
                   <div
@@ -363,7 +365,7 @@ export default function About() {
                 ))}
               </div>
               <HomeSectionLink section="practice" className="group inline-flex items-center gap-2 mt-6 text-[0.66rem] tracking-[0.18em] uppercase text-[#C9A84C] no-underline hover-link">
-                Explore all practice areas
+                {t('Explore all practice areas')}
                 <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
               </HomeSectionLink>
             </div>
@@ -372,13 +374,13 @@ export default function About() {
       </section>
 
       <section className="px-4 sm:px-8 md:px-16 py-14 sm:py-20 md:py-24 border-b border-[rgba(201,168,76,0.12)] bg-[#0D0C0A]">
-        <SectionHeader label="Leadership" className="mb-8 sm:mb-10">
-          The <em className="italic text-[#C9A84C]">Partners</em>
+        <SectionHeader label={t('Leadership')} className="mb-8 sm:mb-10">
+          {t('The')} <em className="italic text-[#C9A84C]">{t('Partners')}</em>
         </SectionHeader>
         <TeamPreview members={siteConfig.team} />
         <div className="mt-8 sm:mt-10 text-center">
           <HomeSectionLink section="team" className="btn-outline inline-flex items-center gap-2">
-            Meet Our Full Team
+            {t('Meet Our Full Team')}
             <ArrowRight size={14} strokeWidth={1.5} />
           </HomeSectionLink>
         </div>
@@ -388,7 +390,7 @@ export default function About() {
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-stretch">
           <RevealCard index={0} variant="left">
             <div className="hover-luxe-card marble-surface h-full border border-[rgba(201,168,76,0.22)] p-6 sm:p-8">
-              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Visit Our Office</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">{t('Visit Our Office')}</p>
               <h2 className="font-display text-[1.8rem] sm:text-[2.2rem] font-light text-parchment mb-5">
                 {siteConfig.location.city}, {siteConfig.location.country}
               </h2>
@@ -420,21 +422,21 @@ export default function About() {
           <RevealCard index={1} variant="right">
             <div className="h-full border border-[rgba(201,168,76,0.22)] bg-[#0D0C0A] p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Start a Conversation</p>
+                <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">{t('Start a Conversation')}</p>
                 <h2 className="font-display text-[1.8rem] sm:text-[2.2rem] font-light text-parchment leading-[1.15] mb-4">
-                  Confidential counsel.<br />
-                  <em className="italic text-[#C9A84C]">Clear next steps.</em>
+                  {t('Confidential counsel.')}<br />
+                  <em className="italic text-[#C9A84C]">{t('Clear next steps.')}</em>
                 </h2>
                 <p className="text-[0.86rem] sm:text-[0.88rem] leading-[1.9] text-[#8A8270]">
-                  Whether you need urgent representation or long-term advisory support, our team will review your matter and respond with discretion.
+                  {t('Whether you need urgent representation or long-term advisory support, our team will review your matter and respond with discretion.')}
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <HomeSectionLink section="contact" className="btn-gold text-center">
-                  Speak to an Attorney
+                  {t('Speak to an Attorney')}
                 </HomeSectionLink>
                 <HomeSectionLink section="practice" className="btn-outline text-center">
-                  Our Practice Areas
+                  {t('Our Practice Areas')}
                 </HomeSectionLink>
               </div>
             </div>

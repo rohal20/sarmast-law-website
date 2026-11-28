@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { prefersReducedMotion } from '../utils/gsap/loadGsap'
+import { t, isUrdu } from '../i18n/lang'
 
 /** Compact success notice — stays inside the form card, no oversized ceremony. */
 export default function InquirySuccess({ email, onReset }) {
@@ -38,17 +39,17 @@ export default function InquirySuccess({ email, onReset }) {
           </svg>
         </span>
         <div className="min-w-0 text-left">
-          <p className="font-display text-[1.35rem] font-light text-parchment leading-none">Thank you</p>
-          <p className="mt-1 text-[0.62rem] tracking-[0.18em] uppercase text-[#C9A84C]">Enquiry received</p>
+          <p className="font-display text-[1.35rem] font-light text-parchment leading-none">{t('Thank you')}</p>
+          <p className="mt-1 text-[0.62rem] tracking-[0.18em] uppercase text-[#C9A84C]">{t('Enquiry received')}</p>
         </div>
       </div>
 
       <p className="gsap-ok-item text-left text-[0.78rem] leading-[1.75] text-[#8A8270] mb-2">
-        Our team will respond within 24 hours.
+        {t('Our team will respond within 24 hours.')}
       </p>
 
       <p className="gsap-ok-item text-left text-[0.66rem] leading-[1.6] text-[#A89F8C] break-all">
-        Confirmation sent to <span className="text-[#E8C97A]">{email}</span>
+        {t('Confirmation sent to')} <span className="text-[#E8C97A]">{email}</span>
       </p>
 
       <button
@@ -56,7 +57,7 @@ export default function InquirySuccess({ email, onReset }) {
         onClick={onReset}
         className="gsap-ok-item mt-5 text-left text-[0.62rem] tracking-[0.18em] uppercase text-[#C9A84C] bg-transparent border-0 p-0 cursor-pointer hover:text-[#E8C97A] transition-colors"
       >
-        Send another enquiry →
+        {t('Send another enquiry')} {isUrdu ? '←' : '→'}
       </button>
     </div>
   )

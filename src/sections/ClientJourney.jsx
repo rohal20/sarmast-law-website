@@ -6,12 +6,13 @@ import HomeSectionLink from '../components/HomeSectionLink'
 import { siteConfig } from '../siteConfig'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { wrapRevealBlock, revealBlock, splitWords, revealWords } from '../utils/gsap/text'
+import { t } from '../i18n/lang'
 
 const stepMeta = [
-  { Icon: ShieldCheck, tag: 'Fully confidential' },
-  { Icon: UserCheck, tag: 'Senior advocate assigned' },
-  { Icon: ClipboardCheck, tag: 'Clear action plan' },
-  { Icon: Gavel, tag: 'Representation in court' },
+  { Icon: ShieldCheck, tag: t('Fully confidential') },
+  { Icon: UserCheck, tag: t('Senior advocate assigned') },
+  { Icon: ClipboardCheck, tag: t('Clear action plan') },
+  { Icon: Gavel, tag: t('Representation in court') },
 ]
 
 export default function ClientJourney() {
@@ -112,7 +113,7 @@ export default function ClientJourney() {
             {String(Math.max(active, 0) + 1).padStart(2, '0')}
           </span>
           <span className="text-[0.62rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[9rem]">
-            <span className="text-[#8A8270]/80">of {String(steps.length).padStart(2, '0')} — </span>
+            <span className="text-[#8A8270]/80">{t('of')} {String(steps.length).padStart(2, '0')} — </span>
             <span className="text-parchment">{steps[Math.max(active, 0)].title}</span>
           </span>
         </div>
@@ -182,7 +183,7 @@ export default function ClientJourney() {
                         0{i + 1}
                       </span>
                       <span className="text-[0.6rem] tracking-[0.2em] uppercase text-[#8A8270] md:hidden">
-                        Step 0{i + 1}
+                        {t('Step')} 0{i + 1}
                       </span>
                     </div>
                     <span className="text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-1 border border-[rgba(201,168,76,0.22)] text-[#C9A84C] whitespace-nowrap">
@@ -219,7 +220,7 @@ export default function ClientJourney() {
           className="group inline-flex items-center gap-3 min-h-[44px] text-[0.66rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
         >
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
-          Start your confidential enquiry
+          {t('Start your confidential enquiry')}
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
         </HomeSectionLink>

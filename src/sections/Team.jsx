@@ -7,6 +7,7 @@ import { useGsapContext } from '../hooks/useGsapContext'
 import { clipStaggerReveal } from '../utils/gsap/effects'
 import { bindButtonPress } from '../utils/gsap/ui'
 import { bindPointerTilt } from '../utils/gsap/tilt'
+import { t } from '../i18n/lang'
 
 const team = siteConfig.team
 
@@ -108,8 +109,8 @@ export default function Team() {
 
   return (
     <section ref={sectionRef} id="team" className="section-surface scroll-anchor py-14 sm:py-20 md:py-24 px-4 sm:px-8 md:px-16 border-y border-[rgba(201,168,76,0.12)]">
-      <SectionHeader label="The Team" index="03">
-        Meet Our <em className="italic text-[#C9A84C]">Attorneys</em>
+      <SectionHeader label={t('The Team')} index="03">
+        {t('Meet Our')} <em className="italic text-[#C9A84C]">{t('Attorneys')}</em>
       </SectionHeader>
 
       <div className="gsap-team-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch -mt-2 md:-mt-4 w-full min-w-0">
@@ -124,7 +125,7 @@ export default function Team() {
           className="group inline-flex items-center gap-3 min-h-[44px] text-[0.66rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
         >
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
-          Speak with our team
+          {t('Speak with our team')}
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
         </HomeSectionLink>

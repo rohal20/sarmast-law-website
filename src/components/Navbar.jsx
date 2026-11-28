@@ -6,17 +6,19 @@ import { siteConfig } from '../siteConfig'
 import FirmBrand from './FirmBrand'
 import { navigateToHomeSection } from './HomeSectionLink'
 import MagneticLink from './MagneticLink'
+import LanguageToggle from './LanguageToggle'
+import { t } from '../i18n/lang'
 
 const links = [
-  { label: 'Practice Areas', href: '/#practice', section: 'practice' },
+  { label: t('Practice Areas'), href: '/#practice', section: 'practice' },
   { label: siteConfig.courtBulletin.navLabel, href: `/#${siteConfig.courtBulletin.sectionId}`, section: siteConfig.courtBulletin.sectionId },
-  { label: 'Our Team', href: '/#team', section: 'team' },
+  { label: t('Our Team'), href: '/#team', section: 'team' },
   { label: siteConfig.clients.navLabel, href: `/#${siteConfig.clients.sectionId}`, section: siteConfig.clients.sectionId },
-  { label: 'Insights', href: '/insights', section: 'insights' },
-  { label: 'Careers', href: '/careers', section: 'careers' },
-  { label: 'About', href: '/about', section: 'about' },
+  { label: t('Insights'), href: '/insights', section: 'insights' },
+  { label: t('Careers'), href: '/careers', section: 'careers' },
+  { label: t('About'), href: '/about', section: 'about' },
   { label: siteConfig.clientJourney.navLabel, href: `/#${siteConfig.clientJourney.sectionId}`, section: siteConfig.clientJourney.sectionId },
-  { label: 'Contact', href: '/#contact', section: 'contact' },
+  { label: t('Contact'), href: '/#contact', section: 'contact' },
 ]
 
 // Practice Areas, Results, Our Team, Insights, Careers, About
@@ -61,7 +63,7 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
         >
           <button
             type="button"
-            aria-label="Close menu"
+            aria-label={t('Close menu')}
             className="absolute inset-0 bg-[rgba(4,3,2,0.72)] backdrop-blur-sm cursor-pointer border-none"
             onClick={onClose}
           />
@@ -69,7 +71,7 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="Site navigation"
+            aria-label={t('Site navigation')}
             className="absolute top-0 right-0 h-full w-full sm:w-[min(100%,520px)] md:w-[min(58vw,680px)] flex flex-col liquid-glass-strong border-l border-[rgba(201,168,76,0.28)] shadow-[-24px_0_80px_rgba(0,0,0,0.55)] pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)]"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -80,13 +82,13 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
 
             <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-[rgba(201,168,76,0.12)]">
               <div>
-                <p className="text-[0.68rem] tracking-[0.24em] uppercase text-[#8A8270] mb-1">Navigation</p>
+                <p className="text-[0.68rem] tracking-[0.24em] uppercase text-[#8A8270] mb-1">{t('Navigation')}</p>
                 <FirmBrand size="menu" />
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close menu"
+                aria-label={t('Close menu')}
                 className="touch-target w-11 h-11 border border-[rgba(201,168,76,0.3)] flex items-center justify-center text-parchment hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors cursor-pointer bg-transparent"
               >
                 <X size={18} />
@@ -134,8 +136,9 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
                 }}
                 className="btn-gold inline-block"
               >
-                Book a Consultation
+                {t('Book a Consultation')}
               </a>
+              <LanguageToggle variant="menu" className="ms-3 align-top" />
               <p className="mt-4 text-[0.68rem] tracking-[0.12em] text-[#8A8270] leading-relaxed break-words">
                 <a href={`tel:${siteConfig.contact.phoneDisplay.replace(/[^\d+]/g, '')}`} className="text-[#A89F8C] hover:text-[#C9A84C] no-underline transition-colors">{siteConfig.contact.phoneDisplay}</a>
                 <span className="mx-2 opacity-50">·</span>
@@ -200,7 +203,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex items-center gap-3.5 xl:gap-5 self-center">
-          {desktopLinks.map(l => (
+          {desktopLinks.map((l, i) => (
             <a
               key={l.href}
               href={l.href}
@@ -209,33 +212,35 @@ export default function Navbar() {
                 e.preventDefault()
                 navigateToHomeSection(l.section, { navigate, pathname: location.pathname })
               }}
-              className="hover-nav-link text-[0.64rem] xl:text-[0.68rem] tracking-[0.14em] xl:tracking-[0.16em] uppercase text-[#A89F8C] hover:text-parchment transition-colors leading-none whitespace-nowrap"
+              // 1024–1279px: first three links only (the rest stay in the menu) so the bar never crowds.
+              className={`${i >= 3 ? 'hidden xl:inline' : ''} hover-nav-link text-[0.64rem] xl:text-[0.68rem] tracking-[0.14em] xl:tracking-[0.16em] uppercase text-[#A89F8C] hover:text-parchment transition-colors leading-none whitespace-nowrap`}
             >
               {l.label}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4 self-center">
+        <div className="flex items-center gap-1.5 sm:gap-3 self-center">
+          <LanguageToggle />
           <MagneticLink
             href="/#contact"
             onClick={(e) => {
               e.preventDefault()
               navigateToHomeSection('contact', { navigate, pathname: location.pathname })
             }}
-            className="hidden sm:inline-flex sm:items-center h-10 text-[0.62rem] tracking-[0.18em] uppercase leading-none px-4 border border-[rgba(201,168,76,0.5)] text-[#C9A84C] no-underline transition-all duration-200 hover:bg-[#C9A84C] hover:text-[#0A0A08]"
+            className="hidden sm:inline-flex sm:items-center h-10 whitespace-nowrap text-[0.62rem] tracking-[0.18em] uppercase leading-none px-4 border border-[rgba(201,168,76,0.5)] text-[#C9A84C] no-underline transition-all duration-200 hover:bg-[#C9A84C] hover:text-[#0A0A08]"
           >
-            Book a Consultation
+            {t('Book a Consultation')}
           </MagneticLink>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
             className="inline-flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-10 sm:px-3.5 text-[0.62rem] tracking-[0.18em] uppercase leading-none text-parchment border border-[rgba(201,168,76,0.25)] hover:border-[#C9A84C] hover:text-[#C9A84C] hover:shadow-[0_0_20px_rgba(201,168,76,0.15)] transition-[color,border-color,box-shadow] duration-300 cursor-pointer bg-transparent"
-            aria-label="Open menu"
+            aria-label={t('Open menu')}
             aria-expanded={menuOpen}
           >
             <Menu size={15} strokeWidth={1.75} />
-            <span className="hidden sm:inline">Menu</span>
+            <span className="hidden sm:inline">{t('Menu')}</span>
           </button>
         </div>
       </motion.nav>

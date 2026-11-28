@@ -9,12 +9,13 @@ import { readContactPrefill } from '../utils/contactPrefill'
 import { useGsapContext } from '../hooks/useGsapContext'
 import { bindInputFocus, bindButtonPress } from '../utils/gsap/ui'
 import { wrapRevealBlock, revealBlock } from '../utils/gsap/text'
+import { t } from '../i18n/lang'
 
 const contactDetails = [
-  { Icon: MapPin, label: 'Address', value: siteConfig.location.addressLines.join('\n') },
-  { Icon: Phone, label: 'Phone', value: siteConfig.contact.phoneDisplay, href: `tel:${siteConfig.contact.phoneE164}` },
-  { Icon: Mail, label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-  { Icon: Clock, label: 'Office Hours', value: siteConfig.contact.hours },
+  { Icon: MapPin, label: t('Address'), value: siteConfig.location.addressLines.join('\n') },
+  { Icon: Phone, label: t('Phone'), value: siteConfig.contact.phoneDisplay, href: `tel:${siteConfig.contact.phoneE164}` },
+  { Icon: Mail, label: t('Email'), value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+  { Icon: Clock, label: t('Office Hours'), value: siteConfig.contact.hours },
 ]
 
 const areas = siteConfig.practiceAreas.map(p => p.title)
@@ -96,16 +97,16 @@ export default function Contact() {
     const e = {}
     const email = form.email.trim().toLowerCase()
     const confirmEmail = form.confirmEmail.trim().toLowerCase()
-    if (!form.fname.trim())  e.fname   = 'First name is required.'
-    if (!form.lname.trim())  e.lname   = 'Last name is required.'
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = 'Enter a valid email address.'
+    if (!form.fname.trim())  e.fname   = t('First name is required.')
+    if (!form.lname.trim())  e.lname   = t('Last name is required.')
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = t('Enter a valid email address.')
     if (!confirmEmail) {
-      e.confirmEmail = 'Please confirm your email address.'
+      e.confirmEmail = t('Please confirm your email address.')
     } else if (email !== confirmEmail) {
-      e.confirmEmail = 'Email addresses do not match.'
+      e.confirmEmail = t('Email addresses do not match.')
     }
-    if (!form.area)          e.area    = 'Please select a practice area.'
-    if (!form.message.trim()) e.message = 'Please describe your matter briefly.'
+    if (!form.area)          e.area    = t('Please select a practice area.')
+    if (!form.message.trim()) e.message = t('Please describe your matter briefly.')
     return e
   }
 
@@ -139,7 +140,7 @@ export default function Contact() {
       }
       setSent(true)
     } catch (err) {
-      setSubmitError(err?.message || 'Could not send enquiry. Please try again.')
+      setSubmitError(err?.message || t('Could not send enquiry. Please try again.'))
     } finally {
       setLoading(false)
     }
@@ -174,9 +175,9 @@ export default function Contact() {
             >
               06
             </span>
-          <div className="section-label">Get in Touch</div>
+          <div className="section-label">{t('Get in Touch')}</div>
           <h2 className="gsap-contact-title font-display text-[2rem] sm:text-[2.5rem] font-light leading-[1.15] mb-8 sm:mb-10">
-            Begin Your <em className="italic text-[#C9A84C]">Legal Journey</em><br />With Us Today
+            {t('Begin Your')} <em className="italic text-[#C9A84C]">{t('Legal Journey')}</em><br />{t('With Us Today')}
           </h2>
           <div className="space-y-5 sm:space-y-6">
             {contactDetails.map(({ Icon, label, value, href }) => (
@@ -216,7 +217,7 @@ export default function Contact() {
             ) : (
               <motion.form key="form" onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[['fname','First Name','Ahmad'], ['lname','Last Name','Khan']].map(([name, label, ph]) => (
+                  {[['fname',t('First Name'),'Ahmad'], ['lname',t('Last Name'),'Khan']].map(([name, label, ph]) => (
                     <div key={name}>
                       <label className={labelClass}>{label}</label>
                       <input name={name} type="text" placeholder={ph} value={form[name]} onChange={handleChange}
@@ -242,20 +243,20 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Email Address</label>
+                  <label className={labelClass}>{t('Email Address')}</label>
                   <input name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" value={form.email} onChange={handleChange}
                     className={`${inputClass} ${errors.email ? 'border-red-500/60' : ''}`} />
                   {errors.email && <span className={errorClass}>{errors.email}</span>}
                 </div>
 
                 <div>
-                  <label className={labelClass}>Confirm Email Address</label>
+                  <label className={labelClass}>{t('Confirm Email Address')}</label>
                   <input
                     name="confirmEmail"
                     type="email"
                     inputMode="email"
                     autoComplete="off"
-                    placeholder="Re-enter your email"
+                    placeholder={t('Re-enter your email')}
                     value={form.confirmEmail}
                     onChange={handleChange}
                     className={`${inputClass} ${errors.confirmEmail ? 'border-red-500/60' : ''}`}
@@ -264,19 +265,19 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Phone Number <span className="text-[#8A8270]/50 normal-case tracking-normal">(optional)</span></label>
+                  <label className={labelClass}>{t('Phone Number')} <span className="text-[#8A8270]/50 normal-case tracking-normal">({t('optional')})</span></label>
                   <input name="phone" type="tel" placeholder="+92 300 000 0000" value={form.phone} onChange={handleChange}
                     className={inputClass} />
                 </div>
 
                 <div>
-                  <label className={labelClass}>Practice Area</label>
+                  <label className={labelClass}>{t('Practice Area')}</label>
                   <div className="relative">
                   <select name="area" value={form.area} onChange={handleChange}
                     className={`${inputClass} cursor-pointer pr-10 ${errors.area ? 'border-red-500/60' : ''}`}
                     style={{ appearance: 'none' }}
                   >
-                    <option value="">Select a legal matter</option>
+                    <option value="">{t('Select a legal matter')}</option>
                     {areas.map(a => <option key={a} value={a}>{a}</option>)}
                   </select>
                   <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8A8270]" />
@@ -285,8 +286,8 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Brief Description</label>
-                  <textarea name="message" rows={4} placeholder="Please describe your legal matter in a few words..."
+                  <label className={labelClass}>{t('Brief Description')}</label>
+                  <textarea name="message" rows={4} placeholder={t('Please describe your legal matter in a few words...')}
                     value={form.message} onChange={handleChange}
                     className={`${inputClass} resize-none ${errors.message ? 'border-red-500/60' : ''}`} />
                   {errors.message && <span className={errorClass}>{errors.message}</span>}
@@ -297,10 +298,10 @@ export default function Contact() {
                   {loading ? (
                     <span className="flex items-center gap-2" aria-live="polite">
                       <span className="taste-skeleton h-3 w-24 rounded-sm" aria-hidden="true" />
-                      <span className="sr-only">Sending enquiry</span>
+                      <span className="sr-only">{t('Sending enquiry')}</span>
                     </span>
                   ) : (
-                    <span className="flex items-center gap-2">Send Enquiry <ArrowRight size={14} /></span>
+                    <span className="flex items-center gap-2">{t('Send Enquiry')} <ArrowRight size={14} /></span>
                   )}
                 </button>
                 {submitError && (

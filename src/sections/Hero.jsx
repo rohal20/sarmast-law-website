@@ -10,6 +10,7 @@ import { splitChars, revealChars, wrapRevealBlock, revealBlock } from '../utils/
 import { scrubParallax } from '../utils/gsap/scroll'
 import { bindButtonPress } from '../utils/gsap/ui'
 import { floatLoop, isMobileViewport } from '../utils/gsap/effects'
+import { t, isUrdu } from '../i18n/lang'
 
 function HeroContent() {
   return (
@@ -53,23 +54,23 @@ function HeroContent() {
           className="btn-gold btn-mobile-full text-center gsap-pressable"
           onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}
         >
-          Book a Consultation
+          {t('Book a Consultation')}
         </MagneticLink>
         <a
           href="#practice"
           className="btn-outline btn-mobile-full text-center gsap-pressable"
           onClick={(e) => { e.preventDefault(); scrollToSection('practice') }}
         >
-          Our Practice Areas
+          {t('Our Practice Areas')}
         </a>
       </div>
 
       <div className="gsap-hero-stats mt-6 md:mt-10 opacity-0">
         <div className="md:hidden grid grid-cols-2 gap-2 border border-[rgba(201,168,76,0.2)] bg-[#111110]">
           {[
-            { k: 'Response', v: '24 hours' },
-            { k: 'Experience', v: '20+ years' },
-            { k: 'Coverage', v: 'Pakistan-wide', span: true },
+            { k: t('Response'), v: t('24 hours') },
+            { k: t('Experience'), v: t('20+ years') },
+            { k: t('Coverage'), v: t('Pakistan-wide'), span: true },
           ].map((b) => (
             <div
               key={b.k}
@@ -84,9 +85,9 @@ function HeroContent() {
 
         <div className="hidden md:flex flex-row flex-wrap gap-2.5">
           {[
-            { k: 'Response', v: '24 hours' },
-            { k: 'Experience', v: '20+ years' },
-            { k: 'Coverage', v: 'Pakistan-wide' },
+            { k: t('Response'), v: t('24 hours') },
+            { k: t('Experience'), v: t('20+ years') },
+            { k: t('Coverage'), v: t('Pakistan-wide') },
           ].map((b) => (
             <span
               key={b.k}
@@ -342,8 +343,9 @@ export default function Hero() {
         <MobileHeroImage />
       </div>
 
-      <div className="relative z-10 hidden md:grid md:grid-cols-2 md:min-h-[calc(100vh-4rem)] gsap-hero-desktop">
-        <div className="gsap-hero-exit gsap-hero-content-col flex flex-col justify-center px-16 py-12">
+      {/* Always LTR column order: the text must sit on the dark (left) side of the image, whose right side carries the baked-in tagline. */}
+      <div dir="ltr" className="relative z-10 hidden md:grid md:grid-cols-2 md:min-h-[calc(100vh-4rem)] gsap-hero-desktop">
+        <div dir={isUrdu ? 'rtl' : undefined} className="gsap-hero-exit gsap-hero-content-col flex flex-col justify-center px-16 py-12">
           <HeroContent />
         </div>
         <div aria-hidden="true" />

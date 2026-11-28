@@ -17,6 +17,7 @@ import { splitChars, revealChars, wrapRevealBlock, revealBlock } from '../utils/
 import { isMobileViewport, counterReveal } from '../utils/gsap/effects'
 import { bindButtonPress } from '../utils/gsap/ui'
 import { pointerTilt, magnetize, bindMagnetic } from '../utils/gsap/tilt'
+import { t } from '../i18n/lang'
 
 const clients = siteConfig.clients
 const totalOrgs = 1 + (clients.house?.entities?.length || 0) + clients.roster.length
@@ -66,7 +67,7 @@ function FeaturedClient({ client }) {
         <div className="relative z-[1]">
           <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.24em] uppercase text-[#C9A84C] mb-6">
             <span className="gsap-client-label-line block w-6 h-px origin-left bg-[#C9A84C]" />
-            Flagship Client
+            {t('Flagship Client')}
           </div>
 
           <div className="flex items-start gap-4 sm:gap-5">
@@ -115,7 +116,7 @@ function PopularHouse({ house }) {
           {house.label}
         </div>
         <span className="text-[0.6rem] tracking-[0.16em] uppercase text-[#8A8270]">
-          {String(house.entities.length).padStart(2, '0')} entities
+          {String(house.entities.length).padStart(2, '0')} {t('entities')}
         </span>
       </div>
 
@@ -164,7 +165,7 @@ function PopularHouse({ house }) {
       </div>
 
       <p className="relative mt-5 pt-4 border-t border-[rgba(201,168,76,0.12)] text-[0.66rem] leading-[1.7] text-[#8A8270]/85">
-        Represented as a connected group — corporate counsel across the Popular constellation.
+        {t('Represented as a connected group — corporate counsel across the Popular constellation.')}
       </p>
     </div>
   )
@@ -176,10 +177,10 @@ function CounselLedger({ roster }) {
       <div className="flex items-end justify-between gap-4 mb-4 sm:mb-5">
         <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C]">
           <span className="gsap-ledger-label-line block w-5 h-px origin-left bg-[#C9A84C]" />
-          Independent Counsel
+          {t('Independent Counsel')}
         </div>
         <span className="text-[0.6rem] tracking-[0.16em] uppercase text-[#8A8270]">
-          {String(roster.length).padStart(2, '0')} organisations
+          {String(roster.length).padStart(2, '0')} {t('organisations')}
         </span>
       </div>
 
@@ -502,7 +503,7 @@ export default function Clients() {
             {totalOrgs}
           </span>
           <span className="text-[0.62rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[7.5rem]">
-            organisations · counsel retained
+            {t('organisations · counsel retained')}
           </span>
         </div>
       </div>

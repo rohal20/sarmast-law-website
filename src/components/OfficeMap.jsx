@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigation, MapPin } from 'lucide-react'
 import { siteConfig } from '../siteConfig'
+import { t } from '../i18n/lang'
 
 /**
  * Office map. The Google Maps iframe is only loaded when the card scrolls
@@ -8,12 +9,11 @@ import { siteConfig } from '../siteConfig'
  * "Get directions" opens Google Maps (app on phones) with the office as the
  * destination.
  */
-export default function OfficeMap({ labels }) {
+export default function OfficeMap() {
   const { mapQuery } = siteConfig.location
   const [loaded, setLoaded] = useState(false)
   const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&output=embed`
   const directionsHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`
-  const t = labels || { directions: 'Get directions', mapTitle: 'Map showing our office location' }
 
   return (
     <div className="gsap-contact-detail mt-8 sm:mt-10">
@@ -25,7 +25,7 @@ export default function OfficeMap({ labels }) {
             </div>
           )}
           <iframe
-            title={t.mapTitle}
+            title={t('Map showing our office location')}
             src={embedSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -45,7 +45,7 @@ export default function OfficeMap({ labels }) {
           rel="noopener noreferrer"
           className="group flex items-center justify-between gap-3 px-4 py-3 border-t border-[rgba(201,168,76,0.2)] no-underline text-[0.66rem] tracking-[0.18em] uppercase text-[#C9A84C] hover:bg-[rgba(201,168,76,0.06)] transition-colors min-h-[44px]"
         >
-          <span>{t.directions}</span>
+          <span>{t('Get directions')}</span>
           <Navigation size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       </div>
