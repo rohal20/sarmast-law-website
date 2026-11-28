@@ -19,7 +19,7 @@ function TeamCard({ member, index, active, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(index)}
-      className={`gsap-team-card group hover-luxe-card hover-bracket-corners relative w-full text-left border p-6 sm:p-7 cursor-pointer flex flex-col
+      className={`gsap-team-card group hover-luxe-card hover-bracket-corners relative w-full h-full text-left border p-6 sm:p-7 cursor-pointer flex flex-col
         ${isActive
           ? 'border-[rgba(201,168,76,0.55)] bg-[rgba(201,168,76,0.05)] shadow-[0_20px_50px_rgba(0,0,0,0.4)]'
           : 'border-[rgba(201,168,76,0.18)] bg-[#0D0C0A]'}`}
@@ -46,14 +46,14 @@ function TeamCard({ member, index, active, onSelect }) {
       </div>
 
       <h3 className="relative z-10 font-display text-[1.2rem] sm:text-[1.35rem] font-normal text-parchment leading-tight mb-1.5 transition-colors duration-300 group-hover:text-[#E8D49A]">{member.name}</h3>
-      <p className="relative z-10 text-[0.55rem] sm:text-[0.58rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">{member.role}</p>
-      <p className="relative z-10 shrink-0 text-[0.8rem] sm:text-[0.84rem] leading-[1.9] text-[#E2DBC8] mb-5 pb-5 border-b border-[rgba(201,168,76,0.15)]">
+      <p className="relative z-10 text-[0.62rem] sm:text-[0.64rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">{member.role}</p>
+      <p className="relative z-10 shrink-0 text-[0.86rem] sm:text-[0.9rem] leading-[1.9] text-[#E2DBC8] mb-5 pb-5 border-b border-[rgba(201,168,76,0.15)]">
         {member.spec}
       </p>
 
       <div className="relative z-10 flex flex-wrap gap-2 pt-1">
         {member.areas.map(a => (
-          <span key={a} className="hover-chip text-[0.58rem] sm:text-[0.55rem] tracking-[0.12em] sm:tracking-[0.14em] uppercase px-2.5 py-1.5 border border-[rgba(201,168,76,0.2)] text-[#8A8270]">
+          <span key={a} className="hover-chip text-[0.64rem] sm:text-[0.62rem] tracking-[0.12em] sm:tracking-[0.14em] uppercase px-2.5 py-1.5 border border-[rgba(201,168,76,0.2)] text-[#8A8270]">
             <span>{a}</span>
           </span>
         ))}
@@ -97,7 +97,7 @@ export default function Team() {
         Meet Our <em className="italic text-[#C9A84C]">Attorneys</em>
       </SectionHeader>
 
-      <div className="gsap-team-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start -mt-2 md:-mt-4 w-full min-w-0">
+      <div className="gsap-team-grid grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch -mt-2 md:-mt-4 w-full min-w-0">
         {team.map((m, i) => (
           <TeamCard key={m.initials} member={m} index={i} active={active} onSelect={setActive} />
         ))}
@@ -106,7 +106,7 @@ export default function Team() {
       <div className="gsap-team-cta mt-10 sm:mt-12 flex justify-center">
         <HomeSectionLink
           section="contact"
-          className="group inline-flex items-center gap-3 min-h-[44px] text-[0.62rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
+          className="group inline-flex items-center gap-3 min-h-[44px] text-[0.66rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
         >
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
           Speak with our team

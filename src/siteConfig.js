@@ -7,14 +7,14 @@ export const siteConfig = {
     region: 'Sindh',
     country: 'Pakistan',
     addressLines: [
-      'Suit No. 703, 7th Floor, Land Mark Plaza,',
+      'Suite No. 703, 7th Floor, Land Mark Plaza',
       'Opposite Jang Press, I.I Chundrigar Road',
       'Karachi, Sindh, Pakistan',
     ],
   },
   contact: {
     phoneDisplay: '021-37121333',
-    phoneE164: '021-37121333',
+    phoneE164: '+922137121333',
     email: 'sarmast.law@gmail.com',
     hours: 'Mon - Sat: 9:00 AM - 6:00 PM',
   },

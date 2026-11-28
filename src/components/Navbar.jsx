@@ -77,7 +77,7 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
 
             <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-[rgba(201,168,76,0.12)]">
               <div>
-                <p className="text-[0.65rem] tracking-[0.24em] uppercase text-[#8A8270] mb-1">Navigation</p>
+                <p className="text-[0.68rem] tracking-[0.24em] uppercase text-[#8A8270] mb-1">Navigation</p>
                 <FirmBrand size="menu" />
               </div>
               <button
@@ -90,7 +90,7 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-6 sm:px-8 py-4">
+            <nav className="flex-1 overflow-y-auto px-6 sm:px-8 py-2 sm:py-3">
               {links.map((link, i) => (
                 <motion.a
                   key={link.href}
@@ -99,23 +99,24 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
                   initial={{ opacity: 0, x: 32 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08 + i * 0.05, duration: 0.45, ease: EASE }}
-                  className={`group block py-4 sm:py-6 border-b border-[rgba(201,168,76,0.1)] no-underline min-h-[56px]
+                  className={`group flex items-baseline gap-4 sm:gap-5 py-3 sm:py-3.5 border-b border-[rgba(201,168,76,0.1)] no-underline min-h-[52px]
                     ${isActive(link) ? 'border-[rgba(201,168,76,0.35)]' : ''}`}
                 >
-                  <span className="text-[0.62rem] tracking-[0.26em] uppercase text-[#8A8270] group-hover:text-[#C9A84C] transition-colors">
+                  <span className="w-5 shrink-0 text-[0.64rem] tracking-[0.2em] tabular-nums text-[#8A8270] group-hover:text-[#C9A84C] transition-colors">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span
-                    className={`block mt-1 font-display text-[1.75rem] sm:text-[2.25rem] md:text-[2.5rem] leading-[1.05] transition-[color,transform] duration-500
+                    className={`relative block font-display text-[1.45rem] sm:text-[1.65rem] md:text-[1.8rem] leading-[1.15] transition-[color,transform] duration-500
                       ${isActive(link) ? 'text-[#C9A84C]' : 'text-parchment group-hover:text-[#E8D49A] group-hover:translate-x-2'}`}
                   >
                     {link.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 -bottom-1 h-px origin-left transition-transform duration-500
+                        ${isActive(link) ? 'scale-x-100 bg-[#C9A84C]' : 'scale-x-0 bg-[#C9A84C] group-hover:scale-x-100'}`}
+                      style={{ width: '2rem' }}
+                    />
                   </span>
-                  <span
-                    className={`block mt-2 h-0.5 origin-left transition-transform duration-500
-                      ${isActive(link) ? 'scale-x-100 bg-[#C9A84C]' : 'scale-x-0 bg-[#C9A84C] group-hover:scale-x-100'}`}
-                    style={{ width: '2.5rem' }}
-                  />
                 </motion.a>
               ))}
             </nav>
@@ -132,8 +133,10 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
               >
                 Book a Consultation
               </a>
-              <p className="mt-4 text-[0.65rem] tracking-[0.12em] uppercase text-[#8A8270] leading-relaxed break-words">
-                {siteConfig.contact.phoneDisplay} · {siteConfig.contact.email}
+              <p className="mt-4 text-[0.68rem] tracking-[0.12em] text-[#8A8270] leading-relaxed break-words">
+                <a href={`tel:${siteConfig.contact.phoneDisplay.replace(/[^\d+]/g, '')}`} className="text-[#A89F8C] hover:text-[#C9A84C] no-underline transition-colors">{siteConfig.contact.phoneDisplay}</a>
+                <span className="mx-2 opacity-50">·</span>
+                <a href={`mailto:${siteConfig.contact.email}`} className="text-[#A89F8C] hover:text-[#C9A84C] no-underline transition-colors">{siteConfig.contact.email}</a>
               </p>
             </div>
           </motion.aside>
@@ -200,7 +203,7 @@ export default function Navbar() {
                 e.preventDefault()
                 navigateToHomeSection(l.section, { navigate, pathname: location.pathname })
               }}
-              className="hover-nav-link text-[0.56rem] xl:text-[0.58rem] tracking-[0.14em] xl:tracking-[0.16em] uppercase text-[#8A8270] leading-none whitespace-nowrap"
+              className="hover-nav-link text-[0.64rem] xl:text-[0.68rem] tracking-[0.14em] xl:tracking-[0.16em] uppercase text-[#A89F8C] hover:text-parchment transition-colors leading-none whitespace-nowrap"
             >
               {l.label}
             </a>
@@ -214,18 +217,18 @@ export default function Navbar() {
               e.preventDefault()
               navigateToHomeSection('contact', { navigate, pathname: location.pathname })
             }}
-            className="hidden sm:inline-flex sm:items-center text-[0.58rem] tracking-[0.18em] uppercase leading-none px-4 py-2 border border-[rgba(201,168,76,0.5)] text-[#C9A84C] no-underline transition-all duration-200 hover:bg-[#C9A84C] hover:text-[#0A0A08]"
+            className="hidden sm:inline-flex sm:items-center h-10 text-[0.62rem] tracking-[0.18em] uppercase leading-none px-4 border border-[rgba(201,168,76,0.5)] text-[#C9A84C] no-underline transition-all duration-200 hover:bg-[#C9A84C] hover:text-[#0A0A08]"
           >
             Book a Consultation
           </MagneticLink>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
-            className="touch-target inline-flex items-center justify-center gap-2 text-[0.65rem] tracking-[0.16em] uppercase text-parchment border border-[rgba(201,168,76,0.25)] px-4 py-2.5 min-h-[44px] hover:border-[#C9A84C] hover:text-[#C9A84C] hover:shadow-[0_0_20px_rgba(201,168,76,0.15)] transition-[color,border-color,box-shadow] duration-300 cursor-pointer bg-transparent"
+            className="inline-flex items-center justify-center gap-2 w-11 h-11 sm:w-auto sm:h-10 sm:px-3.5 text-[0.62rem] tracking-[0.18em] uppercase leading-none text-parchment border border-[rgba(201,168,76,0.25)] hover:border-[#C9A84C] hover:text-[#C9A84C] hover:shadow-[0_0_20px_rgba(201,168,76,0.15)] transition-[color,border-color,box-shadow] duration-300 cursor-pointer bg-transparent"
             aria-label="Open menu"
             aria-expanded={menuOpen}
           >
-            <Menu size={16} />
+            <Menu size={15} strokeWidth={1.75} />
             <span className="hidden sm:inline">Menu</span>
           </button>
         </div>

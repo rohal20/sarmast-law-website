@@ -75,7 +75,7 @@ function PracticeModal({ practice, onClose }) {
         <div className="h-0.5 shrink-0" style={{ background: 'linear-gradient(90deg, #C9A84C, #E8C97A, #A07C30)' }} />
 
         <div className="flex-1 min-h-0 overflow-y-auto px-6 sm:px-[30px] pt-6 sm:pt-[26px] pb-4">
-          <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.26em] uppercase text-[#C9A84C] mb-2.5">
+          <div className="flex items-center gap-2 text-[0.66rem] tracking-[0.26em] uppercase text-[#C9A84C] mb-2.5">
             <span className="block w-[22px] h-px bg-[#C9A84C]" />
             Practice Area
           </div>
@@ -88,16 +88,16 @@ function PracticeModal({ practice, onClose }) {
             <em className="italic text-[#C9A84C]">{accent}</em>
           </h3>
 
-          <p className="text-[0.75rem] leading-[1.9] text-[#8A8270] mb-5">
+          <p className="text-[0.82rem] leading-[1.9] text-[#8A8270] mb-5">
             {lm.description || practice.desc}
           </p>
 
           <div className="grid sm:grid-cols-2 gap-2.5">
             <div className="border border-[rgba(201,168,76,0.2)] px-4 py-4">
-              <p className="text-[0.56rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">Highlights</p>
+              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">Highlights</p>
               <ul className="space-y-2">
                 {(lm.highlights || []).map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-[0.69rem] leading-[1.65] text-[#8A8270]">
+                  <li key={h} className="flex items-start gap-2 text-[0.72rem] leading-[1.65] text-[#8A8270]">
                     <span className="w-[5px] h-[5px] rounded-full shrink-0 bg-[#C9A84C] mt-[5px]" />
                     <span>{h}</span>
                   </li>
@@ -106,10 +106,10 @@ function PracticeModal({ practice, onClose }) {
             </div>
 
             <div className="border border-[rgba(201,168,76,0.2)] px-4 py-4">
-              <p className="text-[0.56rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">What You Get</p>
+              <p className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3">What You Get</p>
               <ul className="space-y-2">
                 {(lm.whatYouGet || []).map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-[0.69rem] leading-[1.65] text-[#8A8270]">
+                  <li key={h} className="flex items-start gap-2 text-[0.72rem] leading-[1.65] text-[#8A8270]">
                     <span className="w-[5px] h-[5px] rounded-full shrink-0 bg-[#C9A84C] mt-[5px]" />
                     <span>{h}</span>
                   </li>
@@ -123,21 +123,21 @@ function PracticeModal({ practice, onClose }) {
         <div className="relative shrink-0 border-t border-[rgba(201,168,76,0.22)] bg-[rgba(13,12,10,0.82)] px-5 sm:px-[30px] py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-md">
           <div className="pointer-events-none absolute -top-10 left-0 right-0 h-10 bg-gradient-to-t from-[#0D0C0A] to-transparent" />
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-            <p className="text-[0.72rem] sm:text-[0.65rem] text-[#8A8270] leading-relaxed">
+            <p className="text-[0.78rem] sm:text-[0.68rem] text-[#8A8270] leading-relaxed">
               Interested in <span className="text-parchment">{practice.title}</span>? Speak with our team.
             </p>
             <div className="flex flex-wrap gap-2.5 shrink-0">
               <HomeSectionLink
                 section="contact"
                 onClick={onClose}
-                className="inline-flex items-center justify-center min-h-[44px] text-[0.7rem] sm:text-[0.62rem] tracking-[0.16em] uppercase font-semibold px-5 py-3 sm:py-2.5 bg-[#C9A84C] text-[#0A0A08] no-underline hover:bg-[#E8C97A] transition-colors flex-1 sm:flex-none"
+                className="inline-flex items-center justify-center min-h-[44px] text-[0.76rem] sm:text-[0.66rem] tracking-[0.16em] uppercase font-semibold px-5 py-3 sm:py-2.5 bg-[#C9A84C] text-[#0A0A08] no-underline hover:bg-[#E8C97A] transition-colors flex-1 sm:flex-none"
               >
                 Book a Consultation
               </HomeSectionLink>
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[44px] text-[0.7rem] sm:text-[0.62rem] tracking-[0.16em] uppercase px-5 py-3 sm:py-2.5 bg-transparent text-parchment border border-parchment/30 hover:border-parchment/70 transition-colors cursor-pointer flex-1 sm:flex-none"
+                className="min-h-[44px] text-[0.76rem] sm:text-[0.66rem] tracking-[0.16em] uppercase px-5 py-3 sm:py-2.5 bg-transparent text-parchment border border-parchment/30 hover:border-parchment/70 transition-colors cursor-pointer flex-1 sm:flex-none"
               >
                 Close
               </button>
@@ -197,26 +197,26 @@ function PracticeCard({ practice, index, onLearnMore, highlighted }) {
       >
         {practice.num}
       </div>
-      <h3 className="text-[0.72rem] sm:text-[0.66rem] tracking-[0.12em] sm:tracking-[0.14em] uppercase font-bold text-parchment mb-1.5 flex items-center gap-1.5 flex-wrap leading-snug">
+      <h3 className="text-[0.78rem] sm:text-[0.7rem] tracking-[0.12em] sm:tracking-[0.14em] uppercase font-bold text-parchment mb-1.5 flex items-center gap-1.5 flex-wrap leading-snug">
         {practice.title}
         {practice.core && (
-          <span className="text-[0.5rem] tracking-[0.1em] font-normal px-1.5 py-0.5 bg-[rgba(201,168,76,0.12)] text-[#C9A84C] border border-[rgba(201,168,76,0.35)] whitespace-nowrap">
+          <span className="text-[0.6rem] tracking-[0.1em] font-normal px-1.5 py-0.5 bg-[rgba(201,168,76,0.12)] text-[#C9A84C] border border-[rgba(201,168,76,0.35)] whitespace-nowrap">
             Core Practice
           </span>
         )}
       </h3>
-      <p className="text-[0.78rem] sm:text-[0.69rem] leading-[1.75] text-[#8A8270]">
+      <p className="text-[0.86rem] sm:text-[0.72rem] leading-[1.75] text-[#8A8270]">
         {practice.desc}
       </p>
 
       <div
-        className={`relative z-[3] mt-3 flex items-center gap-2 text-[#C9A84C] text-[0.65rem] sm:text-[0.56rem] tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-all duration-500 hover-read-more
+        className={`relative z-[3] mt-3 flex items-center gap-2 text-[#C9A84C] text-[0.68rem] sm:text-[0.62rem] tracking-[0.14em] sm:tracking-[0.18em] uppercase transition-all duration-500 hover-read-more
           ${isLit ? 'opacity-100 translate-x-0' : 'opacity-70 md:opacity-0 md:-translate-x-2'}`}
       >
         <span className="w-5 h-px hidden sm:block transition-all duration-400 group-hover:w-8"
           style={{ background: 'linear-gradient(90deg, #C9A84C, #2CB9A8)' }}
         />
-        <span className="sm:hidden text-[#8A8270]/60 group-hover:text-[#C9A84C] transition-colors">Tap for details</span>
+        <span className="sm:hidden text-[#8A8270]/80 group-hover:text-[#C9A84C] transition-colors">Tap for details</span>
         <span className="hidden sm:inline-flex items-center gap-1.5">
           Read More
           <span className="read-arrow">→</span>
@@ -272,7 +272,7 @@ export default function Practice() {
           Areas of <em className="italic text-[#C9A84C]">Legal Practice</em>
         </SectionHeader>
 
-        <p className="gsap-practice-intro text-[0.81rem] leading-[1.7] text-[#8A8270] max-w-[540px] -mt-6 md:-mt-8 mb-8 md:mb-7">
+        <p className="gsap-practice-intro text-[0.88rem] leading-[1.7] text-[#8A8270] max-w-[540px] -mt-6 md:-mt-8 mb-8 md:mb-7">
           {siteConfig.practiceIntro}
         </p>
 

@@ -88,7 +88,7 @@ export default function Statement() {
       <div className="relative z-10 mx-auto w-full max-w-5xl">
         <div className="gsap-statement-eyebrow flex items-center gap-3 mb-8 md:mb-12">
           <span className="block w-10 h-px" style={{ background: 'linear-gradient(90deg,#C9A84C,#E8D49A)' }} />
-          <span className="text-[0.58rem] tracking-[0.28em] uppercase text-[#C9A84C]">{statement.eyebrow}</span>
+          <span className="text-[0.64rem] tracking-[0.28em] uppercase text-[#C9A84C]">{statement.eyebrow}</span>
         </div>
 
         <p className="gsap-statement-lead font-display font-light text-parchment leading-[1.22] tracking-[-0.01em] text-[1.85rem] sm:text-[2.6rem] md:text-[3.3rem] xl:text-[4rem]">
@@ -98,7 +98,7 @@ export default function Statement() {
 
         <div className="gsap-statement-foot mt-10 md:mt-14 flex items-start gap-4">
           <span className="mt-2.5 block w-12 h-px shrink-0 bg-[rgba(201,168,76,0.4)]" />
-          <p className="text-[0.74rem] sm:text-[0.82rem] leading-[1.85] text-[#8A8270] max-w-xl">
+          <p className="text-[0.82rem] sm:text-[0.88rem] leading-[1.85] text-[#8A8270] max-w-xl">
             {statement.foot}
           </p>
         </div>

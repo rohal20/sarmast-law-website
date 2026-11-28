@@ -38,11 +38,21 @@ export function splitChars(element, className = 'gsap-char') {
     const text = textNode.textContent || ''
     if (!text) return
     const frag = document.createDocumentFragment()
+    // Group each word's chars in a nowrap span: char spans are inline-blocks,
+    // so without this the browser may break a line mid-word ("Com / panies").
+    let word = null
     for (const ch of text) {
       if (ch === ' ') {
         // Regular space (not nbsp) so multi-word titles still wrap between words.
         frag.appendChild(document.createTextNode(' '))
+        word = null
         continue
+      }
+      if (!word) {
+        word = document.createElement('span')
+        word.style.cssText = 'display:inline-block;white-space:nowrap'
+        word.setAttribute('aria-hidden', 'true')
+        frag.appendChild(word)
       }
       const outer = document.createElement('span')
       outer.className = className
@@ -53,7 +63,7 @@ export function splitChars(element, className = 'gsap-char') {
       inner.style.cssText = 'display:inline-block;will-change:transform'
       inner.textContent = ch
       outer.appendChild(inner)
-      frag.appendChild(outer)
+      word.appendChild(outer)
     }
     textNode.parentNode.replaceChild(frag, textNode)
   }

@@ -62,7 +62,7 @@ export default function FloatingSectionNav() {
               className="group flex items-center gap-3 no-underline"
             >
               <span
-                className={`text-[0.52rem] tracking-[0.18em] uppercase transition-all duration-300
+                className={`text-[0.6rem] tracking-[0.18em] uppercase transition-all duration-300
                   ${active === s.id ? 'text-[#C9A84C] opacity-100 translate-x-0' : 'text-[#8A8270] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0'}`}
               >
                 {s.label}

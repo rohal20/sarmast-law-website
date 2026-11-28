@@ -16,21 +16,21 @@ function HeroContent() {
     <div>
       <div className="gsap-hero-eyebrow flex items-center gap-3 mb-4 md:mb-6 opacity-0">
         <span className="block w-8 md:w-10 h-px shrink-0" style={{ background: 'linear-gradient(90deg, #C9A84C, #E8D49A)', boxShadow: '0 0 12px rgba(201,168,76,0.35)' }} />
-        <span className="text-[0.5rem] sm:text-[0.6rem] tracking-[0.22em] sm:tracking-[0.32em] uppercase text-[#C9A84C] leading-relaxed">
+        <span className="text-[0.6rem] sm:text-[0.65rem] tracking-[0.22em] sm:tracking-[0.32em] uppercase text-[#C9A84C] leading-relaxed">
           {siteConfig.hero.eyebrow}
         </span>
       </div>
 
-      <div className="mb-4 md:mb-6">
+      <h1 className="mb-4 md:mb-6">
         {siteConfig.hero.headlineLines.map((line, i) => (
-          <h1
+          <span
             key={i}
-            className="gsap-hero-line font-display hero-headline text-[2rem] sm:text-5xl md:text-6xl xl:text-7xl font-light leading-[1.08] tracking-[-0.02em] text-parchment"
+            className="gsap-hero-line block font-display hero-headline text-[2rem] sm:text-5xl md:text-6xl xl:text-7xl font-light leading-[1.08] tracking-[-0.02em] text-parchment"
           >
             {line}
-          </h1>
+          </span>
         ))}
-        <h1 className="gsap-hero-accent font-display hero-headline display-italic hero-accent-glow text-[2rem] sm:text-5xl md:text-6xl xl:text-7xl font-light leading-[1.12] tracking-[-0.02em] relative inline-block pb-1">
+        <span className="gsap-hero-accent font-display hero-headline display-italic hero-accent-glow text-[2rem] sm:text-5xl md:text-6xl xl:text-7xl font-light leading-[1.12] tracking-[-0.02em] relative inline-block pb-1">
           <span
             className="bg-clip-text text-transparent"
             style={{ backgroundImage: 'linear-gradient(120deg, #E8C97A 0%, #C9A84C 45%, #A07C30 100%)' }}
@@ -40,10 +40,10 @@ function HeroContent() {
           <span
             className="gsap-hero-underline absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-[#C9A84C] via-[#E8C97A] to-transparent"
           />
-        </h1>
-      </div>
+        </span>
+      </h1>
 
-      <p className="gsap-hero-sub text-[0.76rem] sm:text-[0.82rem] leading-[1.85] sm:leading-[2] tracking-[0.02em] text-[#A89F8C] max-w-md mb-6 md:mb-10">
+      <p className="gsap-hero-sub text-[0.84rem] sm:text-[0.88rem] leading-[1.85] sm:leading-[2] tracking-[0.02em] text-[#A89F8C] max-w-md mb-6 md:mb-10">
         {siteConfig.hero.subtext}
       </p>
 
@@ -76,13 +76,13 @@ function HeroContent() {
               className={`flex flex-col items-center justify-center px-2 py-3.5 text-center border-[rgba(201,168,76,0.15)] taste-stat-chip ${b.span ? 'col-span-2 border-t' : 'odd:border-r'}`}
             >
               <span className="w-1 h-1 rounded-full mb-1.5 shrink-0" style={{ background: 'linear-gradient(90deg, #C9A84C, #2CB9A8)' }} />
-              <span className="text-[0.6rem] tracking-[0.12em] uppercase text-[#8A8270] leading-none">{b.k}</span>
-              <span className="text-[0.68rem] tracking-[0.04em] uppercase text-parchment/90 mt-1 leading-tight">{b.v}</span>
+              <span className="text-[0.65rem] tracking-[0.12em] uppercase text-[#8A8270] leading-none">{b.k}</span>
+              <span className="text-[0.72rem] tracking-[0.04em] uppercase text-parchment/90 mt-1 leading-tight">{b.v}</span>
             </div>
           ))}
         </div>
 
-        <div className="hidden md:flex flex-row flex-wrap gap-3">
+        <div className="hidden md:flex flex-row flex-wrap gap-2.5">
           {[
             { k: 'Response', v: '24 hours' },
             { k: 'Experience', v: '20+ years' },
@@ -90,11 +90,11 @@ function HeroContent() {
           ].map((b) => (
             <span
               key={b.k}
-              className="flex items-center justify-start gap-2 px-3 py-2.5 border border-[rgba(201,168,76,0.18)] bg-[rgba(17,17,16,0.55)] backdrop-blur-md taste-stat-chip"
+              className="flex items-center justify-start gap-2 px-2.5 py-2.5 whitespace-nowrap border border-[rgba(201,168,76,0.18)] bg-[rgba(17,17,16,0.55)] backdrop-blur-md taste-stat-chip"
             >
               <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'linear-gradient(90deg, #C9A84C, #2CB9A8)' }} />
-              <span className="text-[0.6rem] tracking-[0.18em] uppercase text-[#8A8270]">{b.k}</span>
-              <span className="text-[0.65rem] tracking-[0.14em] uppercase text-parchment/80">{b.v}</span>
+              <span className="text-[0.62rem] tracking-[0.14em] uppercase text-[#8A8270]">{b.k}</span>
+              <span className="text-[0.66rem] tracking-[0.1em] uppercase text-parchment/85">{b.v}</span>
             </span>
           ))}
         </div>
@@ -107,7 +107,10 @@ function MobileHeroImage() {
   return (
     <div className="relative md:hidden bg-[#0A0A08]">
       <div className="h-px mx-5 bg-gradient-to-r from-transparent via-[rgba(201,168,76,0.35)] to-transparent" />
-      <div className="relative h-[42svh] min-h-[260px] max-h-[360px] overflow-hidden">
+      {/* The tagline is baked into the right side of the image. A 13:10 frame
+          shows ~65% of its width, so with this crop both the scales and the
+          "Advocates, Legal Consultants…" text fit without clipping. */}
+      <div className="relative aspect-[13/10] overflow-hidden">
         <img
           src={topCover}
           alt=""
@@ -116,7 +119,7 @@ function MobileHeroImage() {
           fetchPriority="high"
           decoding="async"
           className="absolute inset-0 w-full h-full object-cover brightness-[1.12] contrast-[1.06] saturate-[1.08]"
-          style={{ objectPosition: '72% 38%' }}
+          style={{ objectPosition: '86% 50%' }}
         />
         <div
           className="absolute inset-0 pointer-events-none"

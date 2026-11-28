@@ -19,9 +19,9 @@ const contactDetails = [
 const areas = siteConfig.practiceAreas.map(p => p.title)
 
 const inputClass = 'form-input'
-const labelClass = 'text-[0.65rem] sm:text-[0.55rem] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A8270] block mb-1.5'
+const labelClass = 'text-[0.68rem] sm:text-[0.62rem] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A8270] block mb-1.5'
 
-const errorClass = `text-[0.65rem] text-red-400 mt-1 block`
+const errorClass = `text-[0.68rem] text-red-400 mt-1 block`
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -185,8 +185,8 @@ export default function Contact() {
                   <Icon size={15} className="hidden sm:block" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.65rem] sm:text-[0.55rem] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A8270] mb-1">{label}</p>
-                  <p className="text-[0.8125rem] sm:text-[0.77rem] text-parchment leading-[1.65] whitespace-pre-line break-words">{value}</p>
+                  <p className="text-[0.68rem] sm:text-[0.62rem] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A8270] mb-1">{label}</p>
+                  <p className="text-[0.88rem] sm:text-[0.84rem] text-parchment leading-[1.65] whitespace-pre-line break-words">{value}</p>
                 </div>
               </div>
             ))}
@@ -298,7 +298,7 @@ export default function Contact() {
                   )}
                 </button>
                 {submitError && (
-                  <p className="text-[0.72rem] text-red-300 mt-2 text-center leading-relaxed">
+                  <p className="text-[0.78rem] text-red-300 mt-2 text-center leading-relaxed">
                     {submitError}
                     <br />
                     <span className="text-[#8A8270]">

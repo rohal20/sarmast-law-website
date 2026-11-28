@@ -39,7 +39,7 @@ function PrincipleCard({ item, index }) {
         <h3 className="font-display text-[1.2rem] sm:text-[1.35rem] font-light text-parchment mb-2">
           {item.title}
         </h3>
-        <p className="text-[0.76rem] sm:text-[0.78rem] leading-[1.85] text-[#8A8270]">
+        <p className="text-[0.84rem] sm:text-[0.86rem] leading-[1.85] text-[#8A8270]">
           {item.text}
         </p>
       </div>
@@ -132,11 +132,11 @@ function FirmTimeline({ milestones }) {
             <RevealCard key={item.year + item.title} index={i} variant={i % 2 === 0 ? 'left' : 'right'}>
               <div className="group hover-luxe-card relative md:pl-14 border border-[rgba(201,168,76,0.18)] bg-[#0D0C0A] p-5 sm:p-6">
                 <div className="hidden md:flex absolute left-5 top-7 w-3 h-3 rounded-full border border-[#C9A84C] bg-[#0A0A08] transition-all duration-500 group-hover:bg-[#C9A84C] group-hover:shadow-[0_0_16px_rgba(201,168,76,0.5)]" />
-                <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-2">{item.year}</p>
+                <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-2">{item.year}</p>
                 <h3 className="font-display text-[1.25rem] sm:text-[1.45rem] font-light text-parchment mb-2">
                   {item.title}
                 </h3>
-                <p className="text-[0.76rem] sm:text-[0.78rem] leading-[1.85] text-[#8A8270] max-w-3xl">
+                <p className="text-[0.84rem] sm:text-[0.86rem] leading-[1.85] text-[#8A8270] max-w-3xl">
                   {item.text}
                 </p>
               </div>
@@ -149,7 +149,7 @@ function FirmTimeline({ milestones }) {
       <div ref={hzRef} className="hz-timeline hidden lg:block -mx-16">
         <div ref={hzSectionRef} className="relative">
           <div className="sticky top-16 h-[calc(100vh-4rem)] overflow-hidden">
-            <div className="pointer-events-none absolute top-10 left-16 z-10 flex items-center gap-3 text-[0.55rem] tracking-[0.24em] uppercase text-[#8A8270]">
+            <div className="pointer-events-none absolute top-10 left-16 z-10 flex items-center gap-3 text-[0.62rem] tracking-[0.24em] uppercase text-[#8A8270]">
               <span className="w-8 h-px bg-[rgba(201,168,76,0.5)]" />
               Scroll to travel two decades
             </div>
@@ -172,17 +172,17 @@ function FirmTimeline({ milestones }) {
                   <div className="relative flex items-center gap-4">
                     <div className="w-3 h-3 rounded-full border border-[#C9A84C] bg-[#0A0A08] transition-all duration-500 group-hover:bg-[#C9A84C] group-hover:shadow-[0_0_16px_rgba(201,168,76,0.5)]" />
                     <span className="h-px w-16 bg-gradient-to-r from-[#C9A84C] to-transparent" />
-                    <p className="text-[0.62rem] tracking-[0.28em] uppercase text-[#C9A84C]">{item.year}</p>
+                    <p className="text-[0.66rem] tracking-[0.28em] uppercase text-[#C9A84C]">{item.year}</p>
                   </div>
 
                   <div className="relative max-w-2xl">
                     <h3 className="font-display text-[2.6rem] xl:text-[3.2rem] font-light text-parchment leading-[1.05] mb-5">
                       {item.title}
                     </h3>
-                    <p className="text-[0.92rem] leading-[1.95] text-[#A89F8C]">{item.text}</p>
+                    <p className="text-[0.95rem] leading-[1.95] text-[#A89F8C]">{item.text}</p>
                   </div>
 
-                  <p className="relative text-[0.55rem] tracking-[0.24em] uppercase text-[#8A8270]">
+                  <p className="relative text-[0.62rem] tracking-[0.24em] uppercase text-[#8A8270]">
                     {String(i + 1).padStart(2, '0')} — {String(milestones.length).padStart(2, '0')}
                   </p>
                 </article>
@@ -212,7 +212,7 @@ function TeamPreview({ members }) {
               <span className="font-display text-[0.95rem] text-[#C9A84C]">{member.initials}</span>
             </div>
             <h3 className="font-display text-[1.05rem] font-light text-parchment leading-snug">{member.name}</h3>
-            <p className="mt-1 text-[0.58rem] tracking-[0.16em] uppercase text-[#8A8270]">{member.role}</p>
+            <p className="mt-1 text-[0.64rem] tracking-[0.16em] uppercase text-[#8A8270]">{member.role}</p>
           </div>
         </RevealCard>
       ))}
@@ -269,7 +269,7 @@ export default function About() {
                 {about.headline.before}{' '}
                 <em className="italic text-[#C9A84C]">{about.headline.accent}</em>
               </h1>
-              <p className="text-[0.82rem] sm:text-[0.88rem] leading-[1.9] text-[#A89F8C] max-w-2xl">
+              <p className="text-[0.88rem] sm:text-[0.92rem] leading-[1.9] text-[#A89F8C] max-w-2xl">
                 {about.paragraphs[0]}
               </p>
             </motion.div>
@@ -286,7 +286,7 @@ export default function About() {
                 <p className="font-display text-[1.6rem] sm:text-[2rem] font-light text-[#C9A84C] leading-none">
                   {stat.num}{stat.suffix}
                 </p>
-                <p className="mt-1.5 text-[0.5rem] sm:text-[0.55rem] tracking-[0.18em] uppercase text-[#8A8270]">
+                <p className="mt-1.5 text-[0.6rem] sm:text-[0.62rem] tracking-[0.18em] uppercase text-[#8A8270]">
                   {stat.label}
                 </p>
               </div>
@@ -321,14 +321,14 @@ export default function About() {
             <SectionHeader label="Jurisdiction" className="mb-6">
               Courts & <em className="italic text-[#C9A84C]">Forums</em>
             </SectionHeader>
-            <p className="text-[0.78rem] sm:text-[0.82rem] leading-[1.9] text-[#8A8270] max-w-xl -mt-2">
+            <p className="text-[0.86rem] sm:text-[0.88rem] leading-[1.9] text-[#8A8270] max-w-xl -mt-2">
               SLA appears before courts, tribunals, and regulatory bodies across Pakistan - from trial courts to the superior judiciary.
             </p>
             <div className="flex flex-wrap gap-2.5 mt-6">
               {about.forums.map(forum => (
                 <span
                   key={forum}
-                  className="hover-chip text-[0.58rem] sm:text-[0.55rem] tracking-[0.12em] uppercase px-3 py-2 border border-[rgba(201,168,76,0.22)] text-[#8A8270]"
+                  className="hover-chip text-[0.64rem] sm:text-[0.62rem] tracking-[0.12em] uppercase px-3 py-2 border border-[rgba(201,168,76,0.22)] text-[#8A8270]"
                 >
                   {forum}
                 </span>
@@ -338,7 +338,7 @@ export default function About() {
 
           <RevealCard index={1} variant="right">
             <div className="hover-luxe-card border border-[rgba(201,168,76,0.22)] bg-[#0D0C0A] p-5 sm:p-7">
-              <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Practice Coverage</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Practice Coverage</p>
               <div className="grid grid-cols-2 gap-2.5">
                 {about.fields.map(field => (
                   <div
@@ -346,11 +346,11 @@ export default function About() {
                     className="flex items-center gap-2.5 px-3 py-2.5 border border-[rgba(201,168,76,0.12)] bg-[#111110]"
                   >
                     <span className="w-1 h-1 rounded-full bg-[#C9A84C] shrink-0" />
-                    <span className="text-[0.68rem] sm:text-[0.72rem] text-[#A89F8C] leading-snug">{field}</span>
+                    <span className="text-[0.72rem] sm:text-[0.78rem] text-[#A89F8C] leading-snug">{field}</span>
                   </div>
                 ))}
               </div>
-              <HomeSectionLink section="practice" className="group inline-flex items-center gap-2 mt-6 text-[0.62rem] tracking-[0.18em] uppercase text-[#C9A84C] no-underline hover-link">
+              <HomeSectionLink section="practice" className="group inline-flex items-center gap-2 mt-6 text-[0.66rem] tracking-[0.18em] uppercase text-[#C9A84C] no-underline hover-link">
                 Explore all practice areas
                 <ArrowRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
               </HomeSectionLink>
@@ -376,11 +376,11 @@ export default function About() {
         <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-14 items-stretch">
           <RevealCard index={0} variant="left">
             <div className="hover-luxe-card marble-surface h-full border border-[rgba(201,168,76,0.22)] p-6 sm:p-8">
-              <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Visit Our Office</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Visit Our Office</p>
               <h2 className="font-display text-[1.8rem] sm:text-[2.2rem] font-light text-parchment mb-5">
                 {siteConfig.location.city}, {siteConfig.location.country}
               </h2>
-              <div className="space-y-4 text-[0.78rem] leading-[1.85] text-[#8A8270]">
+              <div className="space-y-4 text-[0.86rem] leading-[1.85] text-[#8A8270]">
                 <p className="flex items-start gap-3">
                   <MapPin size={16} className="text-[#C9A84C] shrink-0 mt-0.5" strokeWidth={1.5} />
                   <span>{address}</span>
@@ -408,12 +408,12 @@ export default function About() {
           <RevealCard index={1} variant="right">
             <div className="h-full border border-[rgba(201,168,76,0.22)] bg-[#0D0C0A] p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Start a Conversation</p>
+                <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4">Start a Conversation</p>
                 <h2 className="font-display text-[1.8rem] sm:text-[2.2rem] font-light text-parchment leading-[1.15] mb-4">
                   Confidential counsel.<br />
                   <em className="italic text-[#C9A84C]">Clear next steps.</em>
                 </h2>
-                <p className="text-[0.78rem] sm:text-[0.82rem] leading-[1.9] text-[#8A8270]">
+                <p className="text-[0.86rem] sm:text-[0.88rem] leading-[1.9] text-[#8A8270]">
                   Whether you need urgent representation or long-term advisory support, our team will review your matter and respond with discretion.
                 </p>
               </div>

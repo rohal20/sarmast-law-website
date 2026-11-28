@@ -64,7 +64,7 @@ function FeaturedClient({ client }) {
         </span>
 
         <div className="relative z-[1]">
-          <div className="flex items-center gap-2 text-[0.56rem] tracking-[0.24em] uppercase text-[#C9A84C] mb-6">
+          <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.24em] uppercase text-[#C9A84C] mb-6">
             <span className="gsap-client-label-line block w-6 h-px origin-left bg-[#C9A84C]" />
             Flagship Client
           </div>
@@ -83,14 +83,14 @@ function FeaturedClient({ client }) {
               <h3 className="gsap-client-name font-display text-[1.75rem] sm:text-[2.15rem] md:text-[2.35rem] font-light leading-[1.08] text-parchment">
                 {client.name}
               </h3>
-              <p className="gsap-client-sector mt-1.5 text-[0.6rem] sm:text-[0.62rem] tracking-[0.18em] uppercase text-[#C9A84C] overflow-hidden">
+              <p className="gsap-client-sector mt-1.5 text-[0.65rem] sm:text-[0.66rem] tracking-[0.18em] uppercase text-[#C9A84C] overflow-hidden">
                 <span className="gsap-sector-inner inline-block">{client.sector}</span>
               </p>
             </div>
           </div>
         </div>
 
-        <p className="gsap-client-note relative z-[1] mt-7 text-[0.82rem] sm:text-[0.86rem] leading-[1.85] text-[#A89F8C] max-w-md">
+        <p className="gsap-client-note relative z-[1] mt-7 text-[0.88rem] sm:text-[0.9rem] leading-[1.85] text-[#A89F8C] max-w-md">
           {client.note}
         </p>
       </div>
@@ -110,11 +110,11 @@ function PopularHouse({ house }) {
       />
 
       <div className="relative flex items-center justify-between gap-3 mb-5 sm:mb-6">
-        <div className="flex items-center gap-2 text-[0.56rem] tracking-[0.22em] uppercase text-[#C9A84C]">
+        <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C]">
           <span className="gsap-house-label-line block w-5 h-px origin-left bg-[#C9A84C]" />
           {house.label}
         </div>
-        <span className="text-[0.52rem] tracking-[0.16em] uppercase text-[#8A8270]">
+        <span className="text-[0.6rem] tracking-[0.16em] uppercase text-[#8A8270]">
           {String(house.entities.length).padStart(2, '0')} entities
         </span>
       </div>
@@ -149,12 +149,12 @@ function PopularHouse({ house }) {
                 <p className="font-display text-[1.05rem] sm:text-[1.15rem] font-light leading-[1.2] text-parchment group-hover:text-[#E8D49A] transition-colors duration-300">
                   {entity.name}
                   {entity.legal ? (
-                    <span className="ml-1.5 text-[0.55rem] tracking-[0.14em] uppercase text-[#8A8270] align-middle">
+                    <span className="ml-1.5 text-[0.62rem] tracking-[0.14em] uppercase text-[#8A8270] align-middle">
                       {entity.legal}
                     </span>
                   ) : null}
                 </p>
-                <p className="gsap-house-sector mt-1 text-[0.52rem] tracking-[0.18em] uppercase text-[#8A8270] overflow-hidden">
+                <p className="gsap-house-sector mt-1 text-[0.6rem] tracking-[0.18em] uppercase text-[#8A8270] overflow-hidden">
                   <span className="gsap-sector-inner inline-block">{entity.sector}</span>
                 </p>
               </div>
@@ -163,7 +163,7 @@ function PopularHouse({ house }) {
         </ul>
       </div>
 
-      <p className="relative mt-5 pt-4 border-t border-[rgba(201,168,76,0.12)] text-[0.62rem] leading-[1.7] text-[#8A8270]/85">
+      <p className="relative mt-5 pt-4 border-t border-[rgba(201,168,76,0.12)] text-[0.66rem] leading-[1.7] text-[#8A8270]/85">
         Represented as a connected group — corporate counsel across the Popular constellation.
       </p>
     </div>
@@ -174,11 +174,11 @@ function CounselLedger({ roster }) {
   return (
     <div className="gsap-client-ledger mt-5 sm:mt-6 md:mt-8">
       <div className="flex items-end justify-between gap-4 mb-4 sm:mb-5">
-        <div className="flex items-center gap-2 text-[0.56rem] tracking-[0.22em] uppercase text-[#C9A84C]">
+        <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C]">
           <span className="gsap-ledger-label-line block w-5 h-px origin-left bg-[#C9A84C]" />
           Independent Counsel
         </div>
-        <span className="text-[0.52rem] tracking-[0.16em] uppercase text-[#8A8270]">
+        <span className="text-[0.6rem] tracking-[0.16em] uppercase text-[#8A8270]">
           {String(roster.length).padStart(2, '0')} organisations
         </span>
       </div>
@@ -216,18 +216,18 @@ function CounselLedger({ roster }) {
                       {client.name}
                     </p>
                     {client.legal ? (
-                      <p className="mt-0.5 text-[0.5rem] tracking-[0.16em] uppercase text-[#8A8270]/80 sm:hidden">
+                      <p className="mt-0.5 text-[0.6rem] tracking-[0.16em] uppercase text-[#8A8270]/80 sm:hidden">
                         {client.legal}
                       </p>
                     ) : null}
                   </div>
                   <div className="flex items-center justify-between sm:justify-end gap-3 min-w-0">
                     {client.legal ? (
-                      <span className="hidden sm:inline text-[0.5rem] tracking-[0.14em] uppercase text-[#8A8270]/70 shrink-0">
+                      <span className="hidden sm:inline text-[0.6rem] tracking-[0.14em] uppercase text-[#8A8270]/70 shrink-0">
                         {client.legal}
                       </span>
                     ) : null}
-                    <p className="gsap-ledger-sector overflow-hidden text-[0.55rem] sm:text-[0.58rem] tracking-[0.16em] uppercase text-[#8A8270] group-hover:text-[#C9A84C] transition-colors duration-300 truncate sm:text-right">
+                    <p className="gsap-ledger-sector overflow-hidden text-[0.62rem] sm:text-[0.64rem] tracking-[0.16em] uppercase text-[#8A8270] group-hover:text-[#C9A84C] transition-colors duration-300 truncate sm:text-right">
                       <span className="gsap-sector-inner inline-block">{client.sector}</span>
                     </p>
                   </div>
@@ -501,13 +501,13 @@ export default function Clients() {
           <span className="gsap-client-count font-display text-[2.4rem] sm:text-[2.8rem] leading-none text-[#C9A84C] tabular-nums">
             {totalOrgs}
           </span>
-          <span className="text-[0.55rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[7.5rem]">
+          <span className="text-[0.62rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[7.5rem]">
             organisations · counsel retained
           </span>
         </div>
       </div>
 
-      <p className="gsap-client-subtitle text-[0.81rem] sm:text-[0.85rem] leading-[1.85] text-[#8A8270] max-w-[560px] mt-6 md:mt-8 mb-8 sm:mb-10">
+      <p className="gsap-client-subtitle text-[0.88rem] sm:text-[0.9rem] leading-[1.85] text-[#8A8270] max-w-[560px] mt-6 md:mt-8 mb-8 sm:mb-10">
         {clients.subtext}
       </p>
 
@@ -519,12 +519,12 @@ export default function Clients() {
       <CounselLedger roster={clients.roster} />
 
       <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <p className="text-[0.68rem] leading-[1.7] text-[#8A8270]/80 max-w-lg">
+        <p className="text-[0.72rem] leading-[1.7] text-[#8A8270]/80 max-w-lg">
           {clients.note}
         </p>
         <HomeSectionLink
           section={clients.cta.section}
-          className="gsap-client-cta group inline-flex items-center gap-2.5 shrink-0 text-[0.62rem] tracking-[0.2em] uppercase text-[#C9A84C] no-underline hover-link"
+          className="gsap-client-cta group inline-flex items-center gap-2.5 shrink-0 text-[0.66rem] tracking-[0.2em] uppercase text-[#C9A84C] no-underline hover-link"
         >
           {clients.cta.label}
           <ArrowRight size={13} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />

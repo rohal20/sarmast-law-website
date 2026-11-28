@@ -57,7 +57,7 @@ function ViewOpenRolesButton({ onClick, className = '' }) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-[rgba(201,168,76,0.08)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         />
       )}
-      <span className="relative text-[0.65rem] sm:text-[0.56rem] font-medium tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#C9A84C] group-hover:text-[#E8C97A] transition-colors">
+      <span className="relative text-[0.68rem] sm:text-[0.62rem] font-medium tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#C9A84C] group-hover:text-[#E8C97A] transition-colors">
         View Open Roles
       </span>
       <ArrowRight
@@ -81,7 +81,7 @@ function CareersHeroContent({ onViewRoles }) {
         className="flex items-center gap-3 mb-4"
       >
         <span className="block w-8 h-px bg-[#C9A84C] shrink-0" />
-        <span className="text-[0.5rem] sm:text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] leading-relaxed">
+        <span className="text-[0.6rem] sm:text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] leading-relaxed">
           {careers.hero.eyebrow}
         </span>
       </motion.div>
@@ -109,7 +109,7 @@ function CareersHeroContent({ onViewRoles }) {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5, duration: 0.65 }}
-        className="text-[0.76rem] sm:text-[0.82rem] leading-[1.85] text-[#A89F8C] max-w-md"
+        className="text-[0.84rem] sm:text-[0.88rem] leading-[1.85] text-[#A89F8C] max-w-md"
       >
         {careers.hero.subtitle}
       </motion.p>
@@ -233,7 +233,7 @@ export default function Careers() {
             }}
           >
             <div className="flex flex-row items-center justify-between gap-6 max-w-6xl">
-              <p className="text-[0.72rem] leading-[1.8] text-[#8A8270] max-w-md">
+              <p className="text-[0.78rem] leading-[1.8] text-[#8A8270] max-w-md">
                 Ready to take the next step? Browse our current openings in Karachi.
               </p>
               <ViewOpenRolesButton onClick={scrollToOpenings} />
@@ -249,19 +249,19 @@ export default function Careers() {
 
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 sm:gap-10 md:gap-14 -mt-2 sm:-mt-4 md:-mt-6">
           <RevealCard index={0} variant="left">
-            <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">About Working Here</p>
-            <p className="text-[0.8rem] sm:text-[0.88rem] leading-[1.85] sm:leading-[2] text-[#A89F8C] max-w-2xl">{careers.intro}</p>
-            <p className="mt-4 sm:mt-5 text-[0.78rem] sm:text-[0.85rem] leading-[1.85] sm:leading-[1.95] text-[#8A8270] max-w-2xl">
+            <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">About Working Here</p>
+            <p className="text-[0.86rem] sm:text-[0.92rem] leading-[1.85] sm:leading-[2] text-[#A89F8C] max-w-2xl">{careers.intro}</p>
+            <p className="mt-4 sm:mt-5 text-[0.86rem] sm:text-[0.9rem] leading-[1.85] sm:leading-[1.95] text-[#8A8270] max-w-2xl">
               {careers.hero.subtitle}
             </p>
           </RevealCard>
 
           <RevealCard index={1} variant="right">
             <HoverPanel className="careers-tilt p-5 sm:p-8">
-              <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4 sm:mb-5">Why Join Us</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4 sm:mb-5">Why Join Us</p>
               <ul className="space-y-3 sm:space-y-3.5">
                 {careers.whyJoin.map(point => (
-                  <li key={point} className="flex items-start gap-3 text-[0.78rem] sm:text-[0.78rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270] group-hover:text-[#A89F8C] transition-colors duration-300">
+                  <li key={point} className="flex items-start gap-3 text-[0.86rem] sm:text-[0.86rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270] group-hover:text-[#A89F8C] transition-colors duration-300">
                     <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-[#C9A84C]" />
                     {point}
                   </li>
@@ -291,7 +291,7 @@ export default function Careers() {
                     <Icon size={16} />
                   </div>
                   <h3 className="font-display text-[1.1rem] sm:text-[1.15rem] text-parchment">{item.title}</h3>
-                  <p className="mt-2.5 sm:mt-3 text-[0.76rem] leading-[1.8] sm:leading-[1.85] text-[#8A8270]">{item.text}</p>
+                  <p className="mt-2.5 sm:mt-3 text-[0.84rem] leading-[1.8] sm:leading-[1.85] text-[#8A8270]">{item.text}</p>
                 </HoverPanel>
               </RevealCard>
             )
@@ -300,10 +300,10 @@ export default function Careers() {
 
         <RevealCard index={3} variant="curtain">
           <HoverPanel className="px-5 sm:px-8 py-5 sm:py-7 bg-[rgba(17,17,16,0.5)]">
-            <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">What We Offer</p>
+            <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">What We Offer</p>
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-3">
               {careers.benefits.map(benefit => (
-                <p key={benefit} className="flex items-start gap-2.5 text-[0.76rem] leading-[1.7] sm:leading-[1.75] text-[#8A8270]">
+                <p key={benefit} className="flex items-start gap-2.5 text-[0.84rem] leading-[1.7] sm:leading-[1.75] text-[#8A8270]">
                   <CheckCircle2 size={14} className="shrink-0 mt-0.5 text-[#C9A84C]" />
                   {benefit}
                 </p>
@@ -339,23 +339,23 @@ export default function Careers() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="font-display text-[1.3rem] sm:text-[1.7rem] text-parchment leading-tight">{role.title}</h3>
-                        <p className="mt-1 text-[0.64rem] sm:text-[0.68rem] tracking-[0.15em] uppercase text-[#C9A84C]">{role.location}</p>
+                        <p className="mt-1 text-[0.68rem] sm:text-[0.72rem] tracking-[0.15em] uppercase text-[#C9A84C]">{role.location}</p>
                       </div>
                     </div>
-                    <span className="self-start text-[0.52rem] tracking-[0.18em] uppercase px-3 py-1.5 border border-[rgba(201,168,76,0.25)] text-[#8A8270] group-hover:border-[rgba(201,168,76,0.45)] group-hover:text-[#C9A84C] transition-all duration-300">
+                    <span className="self-start text-[0.6rem] tracking-[0.18em] uppercase px-3 py-1.5 border border-[rgba(201,168,76,0.25)] text-[#8A8270] group-hover:border-[rgba(201,168,76,0.45)] group-hover:text-[#C9A84C] transition-all duration-300">
                       {role.type}
                     </span>
                   </div>
 
                   <div className="px-5 sm:px-8 py-5 sm:py-7">
-                    <p className="text-[0.78rem] sm:text-[0.8rem] leading-[1.85] sm:leading-[1.9] text-[#8A8270]">{role.summary}</p>
+                    <p className="text-[0.86rem] sm:text-[0.86rem] leading-[1.85] sm:leading-[1.9] text-[#8A8270]">{role.summary}</p>
 
                     <div className="mt-6 sm:mt-8 grid gap-6 md:grid-cols-2 md:gap-8">
                       <div>
-                        <p className="text-[0.55rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">Responsibilities</p>
+                        <p className="text-[0.62rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">Responsibilities</p>
                         <ul className="space-y-2 sm:space-y-2.5">
                           {role.responsibilities.map(item => (
-                            <li key={item} className="flex items-start gap-2.5 text-[0.74rem] sm:text-[0.75rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270]">
+                            <li key={item} className="flex items-start gap-2.5 text-[0.82rem] sm:text-[0.82rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270]">
                               <span className="mt-2 w-1 h-1 shrink-0 bg-[#C9A84C]" />
                               {item}
                             </li>
@@ -363,10 +363,10 @@ export default function Careers() {
                         </ul>
                       </div>
                       <div>
-                        <p className="text-[0.55rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">Requirements</p>
+                        <p className="text-[0.62rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">Requirements</p>
                         <ul className="space-y-2 sm:space-y-2.5">
                           {role.requirements.map(item => (
-                            <li key={item} className="flex items-start gap-2.5 text-[0.74rem] sm:text-[0.75rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270]">
+                            <li key={item} className="flex items-start gap-2.5 text-[0.82rem] sm:text-[0.82rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270]">
                               <span className="mt-2 w-1 h-1 shrink-0 bg-[#C9A84C]" />
                               {item}
                             </li>
@@ -394,14 +394,14 @@ export default function Careers() {
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <RevealCard index={0} variant="left">
             <HoverPanel className="careers-tilt h-full p-5 sm:p-8 bg-[rgba(10,10,8,0.75)]">
-              <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4 sm:mb-5">Hiring Process</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-4 sm:mb-5">Hiring Process</p>
               <div className="space-y-3.5 sm:space-y-4">
                 {careers.process.map((step, i) => (
                   <div key={step} className="flex items-start gap-3">
-                    <span className="w-7 h-7 shrink-0 border border-[rgba(201,168,76,0.25)] text-[#C9A84C] text-[0.55rem] tracking-[0.12em] flex items-center justify-center group-hover:border-[rgba(201,168,76,0.5)] transition-colors duration-300">
+                    <span className="w-7 h-7 shrink-0 border border-[rgba(201,168,76,0.25)] text-[#C9A84C] text-[0.62rem] tracking-[0.12em] flex items-center justify-center group-hover:border-[rgba(201,168,76,0.5)] transition-colors duration-300">
                       0{i + 1}
                     </span>
-                    <p className="text-[0.75rem] sm:text-[0.76rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270] pt-0.5">{step}</p>
+                    <p className="text-[0.82rem] sm:text-[0.84rem] leading-[1.75] sm:leading-[1.8] text-[#8A8270] pt-0.5">{step}</p>
                   </div>
                 ))}
               </div>
@@ -410,14 +410,14 @@ export default function Careers() {
 
           <RevealCard index={1} variant="right">
             <HoverPanel className="careers-tilt h-full p-5 sm:p-8 flex flex-col bg-[#0F0E0C]">
-              <p className="text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">How to Apply</p>
-              <p className="text-[0.78rem] sm:text-[0.8rem] leading-[1.85] sm:leading-[1.9] text-[#8A8270]">{careers.applyNote}</p>
+              <p className="text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-3 sm:mb-4">How to Apply</p>
+              <p className="text-[0.86rem] sm:text-[0.86rem] leading-[1.85] sm:leading-[1.9] text-[#8A8270]">{careers.applyNote}</p>
 
               <div className="mt-5 sm:mt-6 pt-5 sm:pt-6 border-t border-[rgba(201,168,76,0.18)]">
-                <p className="text-[0.55rem] tracking-[0.2em] uppercase text-[#8A8270] mb-2">Careers inbox</p>
+                <p className="text-[0.62rem] tracking-[0.2em] uppercase text-[#8A8270] mb-2">Careers inbox</p>
                 <a
                   href={applyHref}
-                  className="text-[0.82rem] sm:text-[0.85rem] text-parchment no-underline hover:text-[#C9A84C] transition-colors break-all sm:break-normal"
+                  className="text-[0.88rem] sm:text-[0.9rem] text-parchment no-underline hover:text-[#C9A84C] transition-colors break-all sm:break-normal"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -427,7 +427,7 @@ export default function Careers() {
                 Submit Application <Send size={14} />
               </a>
 
-              <p className="mt-6 sm:mt-8 text-[0.72rem] leading-[1.8] sm:leading-[1.85] text-[#8A8270]/80">{careers.equalOpportunity}</p>
+              <p className="mt-6 sm:mt-8 text-[0.78rem] leading-[1.8] sm:leading-[1.85] text-[#8A8270]/80">{careers.equalOpportunity}</p>
             </HoverPanel>
           </RevealCard>
         </div>

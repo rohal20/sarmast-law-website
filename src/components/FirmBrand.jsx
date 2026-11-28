@@ -1,8 +1,8 @@
 import { siteConfig } from '../siteConfig'
 
 const sizes = {
-  nav: 'text-[0.85rem] sm:text-[1.05rem] tracking-[0.1em] sm:tracking-[0.13em]',
-  footer: 'text-[0.85rem] sm:text-[1.05rem] tracking-[0.1em] sm:tracking-[0.13em]',
+  nav: 'text-[0.9rem] sm:text-[1.05rem] tracking-[0.1em] sm:tracking-[0.13em]',
+  footer: 'text-[0.9rem] sm:text-[1.05rem] tracking-[0.1em] sm:tracking-[0.13em]',
   menu: 'text-[1.05rem] sm:text-[1.15rem] tracking-[0.1em] sm:tracking-[0.12em]',
 }
 
@@ -11,8 +11,9 @@ function BrandText() {
   return (
     <>
       <span className="font-semibold text-[#C9A84C]">{first}</span>
+      {/* Leading spaces are dropped inside inline-flex (rendered "SARMASTLAW"), so use a margin. */}
       {rest.length > 0 && (
-        <span className="font-light text-parchment"> {rest.join(' ')}</span>
+        <span className="font-light text-parchment ml-[0.32em]">{rest.join(' ')}</span>
       )}
     </>
   )

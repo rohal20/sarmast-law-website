@@ -45,7 +45,7 @@ export default function About() {
             <blockquote className="font-display text-[1.25rem] sm:text-[1.5rem] md:text-[1.75rem] font-light italic leading-[1.55] text-[#EDE6D6] mb-4">
               {siteConfig.about.quote}
             </blockquote>
-            <p className="text-[0.55rem] sm:text-[0.58rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-6 sm:mb-8">
+            <p className="text-[0.62rem] sm:text-[0.64rem] tracking-[0.22em] uppercase text-[#C9A84C] mb-6 sm:mb-8">
               {siteConfig.about.quoteAttribution}
             </p>
 
@@ -53,7 +53,7 @@ export default function About() {
               {stats.map(s => (
                 <div key={s.label} className="bg-[#111110] p-4 sm:p-5 text-center">
                   <Counter target={s.num} suffix={s.suffix} />
-                  <p className="text-[0.5rem] sm:text-[0.55rem] tracking-[0.2em] uppercase text-[#8A8270] mt-1.5">{s.label}</p>
+                  <p className="text-[0.6rem] sm:text-[0.62rem] tracking-[0.2em] uppercase text-[#8A8270] mt-1.5">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -63,7 +63,7 @@ export default function About() {
         <RevealCard index={1} variant="right">
           <div className="relative">
             <div className="section-label">{siteConfig.about.label}</div>
-            <div className="space-y-4 sm:space-y-5 text-[0.76rem] sm:text-[0.78rem] leading-[1.9] sm:leading-[2] text-[#8A8270]">
+            <div className="space-y-4 sm:space-y-5 text-[0.84rem] sm:text-[0.86rem] leading-[1.9] sm:leading-[2] text-[#8A8270]">
               {paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}

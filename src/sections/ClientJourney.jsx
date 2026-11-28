@@ -111,14 +111,14 @@ export default function ClientJourney() {
           <span className="font-display text-[2rem] leading-none text-[#C9A84C]">
             {String(Math.max(active, 0) + 1).padStart(2, '0')}
           </span>
-          <span className="text-[0.55rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[9rem]">
-            <span className="text-[#8A8270]/60">of {String(steps.length).padStart(2, '0')} — </span>
+          <span className="text-[0.62rem] tracking-[0.16em] uppercase text-[#8A8270] leading-tight max-w-[9rem]">
+            <span className="text-[#8A8270]/80">of {String(steps.length).padStart(2, '0')} — </span>
             <span className="text-parchment">{steps[Math.max(active, 0)].title}</span>
           </span>
         </div>
       </div>
 
-      <p className="gsap-journey-sub text-[0.8rem] leading-[1.85] text-[#8A8270] max-w-2xl mt-6 md:mt-8 mb-12">
+      <p className="gsap-journey-sub text-[0.86rem] leading-[1.85] text-[#8A8270] max-w-2xl mt-6 md:mt-8 mb-12">
         {journey.subtext}
       </p>
 
@@ -181,11 +181,11 @@ export default function ClientJourney() {
                       <span className="font-display text-[1.9rem] sm:text-[2.2rem] leading-none text-[#C9A84C]/30 group-hover:text-[#C9A84C]/55 transition-colors">
                         0{i + 1}
                       </span>
-                      <span className="text-[0.5rem] tracking-[0.2em] uppercase text-[#8A8270] md:hidden">
+                      <span className="text-[0.6rem] tracking-[0.2em] uppercase text-[#8A8270] md:hidden">
                         Step 0{i + 1}
                       </span>
                     </div>
-                    <span className="text-[0.52rem] tracking-[0.2em] uppercase px-2.5 py-1 border border-[rgba(201,168,76,0.22)] text-[#C9A84C] whitespace-nowrap">
+                    <span className="text-[0.6rem] tracking-[0.2em] uppercase px-2.5 py-1 border border-[rgba(201,168,76,0.22)] text-[#C9A84C] whitespace-nowrap">
                       {step.time}
                     </span>
                   </div>
@@ -193,12 +193,12 @@ export default function ClientJourney() {
                   <h3 className="gsap-journey-title font-display text-[1.25rem] sm:text-[1.45rem] text-parchment group-hover:text-[#E8D49A] transition-colors">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-[0.76rem] leading-[1.85] text-[#8A8270] max-w-2xl">
+                  <p className="mt-2 text-[0.84rem] leading-[1.85] text-[#8A8270] max-w-2xl">
                     {step.desc}
                   </p>
 
                   {tag && (
-                    <div className="gsap-journey-tag mt-4 inline-flex items-center gap-2 text-[0.58rem] tracking-[0.16em] uppercase text-[#C9A84C]">
+                    <div className="gsap-journey-tag mt-4 inline-flex items-center gap-2 text-[0.64rem] tracking-[0.16em] uppercase text-[#C9A84C]">
                       <span
                         className="w-5 h-px transition-all duration-500 group-hover:w-8"
                         style={{ background: 'linear-gradient(90deg, #C9A84C, #2CB9A8)' }}
@@ -216,7 +216,7 @@ export default function ClientJourney() {
       <div className="mt-10 sm:mt-12 flex justify-center">
         <HomeSectionLink
           section="contact"
-          className="group inline-flex items-center gap-3 min-h-[44px] text-[0.62rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
+          className="group inline-flex items-center gap-3 min-h-[44px] text-[0.66rem] tracking-[0.2em] uppercase text-[#8A8270] no-underline hover:text-[#C9A84C] transition-colors"
         >
           <span className="w-8 h-px bg-[#8A8270]/40 group-hover:bg-[#C9A84C] transition-colors" />
           Start your confidential enquiry

@@ -4,7 +4,7 @@ export function isMobileViewport() {
   return window.matchMedia('(max-width: 767px)').matches
 }
 
-/** GSAP-site style expanding highlight behind accent words. */
+/** Hairline gold underline that draws in beneath accent words. */
 export function wrapAccentPill(em, className = 'gsap-accent-pill') {
   if (!em || em.dataset.gsapAccent === 'true') {
     return em?.querySelector(`.${className}-bg`) || null
@@ -12,12 +12,14 @@ export function wrapAccentPill(em, className = 'gsap-accent-pill') {
 
   const text = em.textContent?.trim() || ''
   em.dataset.gsapAccent = 'true'
+  // Was a filled box behind the word; it read like a text selection and
+  // overflowed the left gutter on mobile when the word wrapped.
   em.innerHTML = `
-    <span class="${className}" style="position:relative;display:inline-block;padding:0 0.12em">
-      <span class="${className}-bg" style="position:absolute;inset:-0.08em -0.22em;background:rgba(201,168,76,0.14);border:1px solid rgba(201,168,76,0.22);transform:scaleX(0);transform-origin:left center;border-radius:2px;z-index:0"></span>
+    <span class="${className}" style="position:relative;display:inline-block">
+      <span class="${className}-bg" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0.04em;height:1px;background:linear-gradient(90deg,#C9A84C 0%,rgba(232,212,154,0.75) 60%,rgba(201,168,76,0) 100%);transform:scaleX(0);transform-origin:left center;z-index:0"></span>
       <span class="${className}-text" style="position:relative;z-index:1">${text}</span>
     </span>
-  `
+  `.replace(/>\s+</g, '><').trim() // template whitespace would render as a leading space
   return em.querySelector(`.${className}-bg`)
 }
 
@@ -36,22 +38,33 @@ export function clipStaggerReveal(gsap, container, itemSelector, options = {}) {
   const items = container?.querySelectorAll(itemSelector)
   if (!items?.length) return null
 
-  return gsap.from(items, {
-    y: 64,
+  const { y = 64, scrollTrigger, ...rest } = options
+
+  // fromTo with explicit end values (not gsap.from): a from() captures whatever
+  // state the element is in at creation time as its "end", which left the
+  // Legal Compass chips stuck at opacity 0. Props are cleared once finished so
+  // hover / tap transforms (framer-motion) take over cleanly.
+  return gsap.fromTo(items, {
+    y,
     opacity: 0,
     rotateX: 10,
     transformPerspective: 900,
     transformOrigin: 'center top',
+  }, {
+    y: 0,
+    opacity: 1,
+    rotateX: 0,
     duration: 0.9,
     stagger: 0.11,
     ease: 'power4.out',
+    clearProps: 'opacity,transform,transformPerspective,transformOrigin,translate,rotate,scale',
     scrollTrigger: {
       trigger: container,
       start: 'top 76%',
       toggleActions: 'play none none none',
-      ...options.scrollTrigger,
+      ...scrollTrigger,
     },
-    ...options,
+    ...rest,
   })
 }
 

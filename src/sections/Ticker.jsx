@@ -48,8 +48,8 @@ export default function Ticker() {
           style={{ animationDuration: '38s' }}
         >
         {doubled.map((item, i) => (
-          <span key={i} className="gsap-ticker-item flex items-center">
-            <span className="text-[0.58rem] sm:text-[0.6rem] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#8A8270] mx-4 sm:mx-6">
+          <span key={i} className="gsap-ticker-item flex items-center" aria-hidden={i >= items.length || undefined}>
+            <span className="text-[0.64rem] sm:text-[0.65rem] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#8A8270] mx-4 sm:mx-6">
               {item}
             </span>
             <span className="text-[#C9A84C] text-xs opacity-70">·</span>

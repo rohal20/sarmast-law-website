@@ -41,7 +41,7 @@ function BulletinCard({ item, index }) {
         </span>
         {item.type && (
           <span
-            className="text-[0.58rem] sm:text-[0.55rem] tracking-[0.12em] uppercase px-2 py-1 border"
+            className="text-[0.64rem] sm:text-[0.62rem] tracking-[0.12em] uppercase px-2 py-1 border"
             style={{ borderColor: style.border, color: style.text, background: style.bg }}
           >
             {item.type}
@@ -52,11 +52,11 @@ function BulletinCard({ item, index }) {
       <h3 className="font-display text-[1.05rem] sm:text-[1.12rem] font-normal text-parchment leading-snug mb-1.5">
         {item.title}
       </h3>
-      <p className="text-[0.6rem] sm:text-[0.63rem] tracking-[0.12em] uppercase text-[#8A8270] mb-3">
+      <p className="text-[0.65rem] sm:text-[0.67rem] tracking-[0.12em] uppercase text-[#8A8270] mb-3">
         {item.court}
       </p>
 
-      <p className="text-[0.74rem] sm:text-[0.76rem] leading-[1.8] text-[#A89F8C] mb-3">
+      <p className="text-[0.82rem] sm:text-[0.84rem] leading-[1.8] text-[#A89F8C] mb-3">
         <span className="font-semibold text-parchment/85">Tag Line: </span>
         {item.tagLine}{' '}
         {item.readMoreUrl && (
@@ -71,7 +71,7 @@ function BulletinCard({ item, index }) {
         )}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mb-4 text-[0.7rem] sm:text-[0.72rem] leading-[1.7]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mb-4 text-[0.76rem] sm:text-[0.78rem] leading-[1.7]">
         <p className="text-[#5EC4B8] break-words"><span className="font-semibold text-parchment/85">Matter: </span>{item.matter}</p>
         <p className="text-[#C9A84C] break-words"><span className="font-semibold text-parchment/85">Citation: </span>{item.citation}</p>
         {item.status && <p className="text-[#E8C97A] break-words"><span className="font-semibold text-parchment/85">Status: </span>{item.status}</p>}
@@ -79,7 +79,7 @@ function BulletinCard({ item, index }) {
       </div>
 
       <div className="flex justify-end">
-        <span className="inline-block text-[0.6rem] sm:text-[0.62rem] font-semibold tracking-[0.08em] uppercase px-2.5 py-1 bg-[rgba(201,168,76,0.12)] border border-[rgba(201,168,76,0.28)] text-parchment">
+        <span className="inline-block text-[0.65rem] sm:text-[0.66rem] font-semibold tracking-[0.08em] uppercase px-2.5 py-1 bg-[rgba(201,168,76,0.12)] border border-[rgba(201,168,76,0.28)] text-parchment">
           Order Date: {item.orderDate}
         </span>
       </div>
@@ -92,7 +92,7 @@ function BulletinPauseButton({ paused, onToggle }) {
     <button
       type="button"
       onClick={onToggle}
-      className="mt-3 sm:mt-4 inline-flex items-center gap-2 min-h-[44px] text-[0.62rem] tracking-[0.16em] uppercase text-[#8A8270] hover:text-[#C9A84C] transition-colors cursor-pointer bg-transparent border-none px-1"
+      className="mt-3 sm:mt-4 inline-flex items-center gap-2 min-h-[44px] text-[0.66rem] tracking-[0.16em] uppercase text-[#8A8270] hover:text-[#C9A84C] transition-colors cursor-pointer bg-transparent border-none px-1"
     >
       {paused ? <Play size={14} /> : <Pause size={14} />}
       {paused ? 'Resume feed' : 'Pause feed'}
@@ -131,9 +131,16 @@ function BulletinFeed({ items, paused, tall }) {
             animationPlayState: paused ? 'paused' : 'running',
           }}
         >
-          {doubled.map((item, i) => (
-            <BulletinCard key={`${item.id}-${i}`} item={item} index={i % items.length} />
-          ))}
+          {doubled.map((item, i) => {
+            // Second copy only exists for the seamless loop — hide it from
+            // screen readers / search engines and keep its links out of tab order.
+            const dup = i >= items.length
+            return (
+              <div key={`${item.id}-${i}`} aria-hidden={dup || undefined} inert={dup ? '' : undefined}>
+                <BulletinCard item={item} index={i % items.length} />
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>
@@ -225,7 +232,7 @@ export default function CourtBulletin() {
             aria-hidden="true"
           />
           <div className="gsap-bulletin-story flex flex-col min-w-0 lg:self-start">
-            <p className="gsap-bulletin-sub text-[0.78rem] sm:text-[0.82rem] leading-[1.85] text-[#8A8270] mb-5 sm:mb-6">
+            <p className="gsap-bulletin-sub text-[0.86rem] sm:text-[0.88rem] leading-[1.85] text-[#8A8270] mb-5 sm:mb-6">
               {bulletin.subtext}
             </p>
 
@@ -235,7 +242,7 @@ export default function CourtBulletin() {
 
               <div className="flex items-center gap-2 mb-4">
                 <Gavel size={14} className="text-[#C9A84C]" />
-                <span className="text-[0.55rem] tracking-[0.22em] uppercase text-[#C9A84C] font-medium">
+                <span className="text-[0.62rem] tracking-[0.22em] uppercase text-[#C9A84C] font-medium">
                   Superior Court Registry
                 </span>
               </div>
@@ -244,12 +251,12 @@ export default function CourtBulletin() {
                 {bulletin.stats?.map(stat => (
                   <div key={stat.label} className="gsap-bulletin-stat text-center border border-[rgba(201,168,76,0.15)] bg-[rgba(0,0,0,0.2)] py-3 px-2 sm:px-3 min-w-0">
                     <p className="gsap-stat-value font-display text-[1.15rem] sm:text-[1.35rem] text-[#C9A84C] leading-none">{stat.value}</p>
-                    <p className="text-[0.58rem] sm:text-[0.6rem] tracking-[0.08em] uppercase text-[#8A8270] mt-1.5 leading-snug">{stat.label}</p>
+                    <p className="text-[0.64rem] sm:text-[0.65rem] tracking-[0.08em] uppercase text-[#8A8270] mt-1.5 leading-snug">{stat.label}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="text-[0.72rem] leading-[1.8] text-[#A89F8C]">
+              <p className="text-[0.78rem] leading-[1.8] text-[#A89F8C]">
                 Reported judgments from the Sindh High Court, Appellate Tribunal, and Federal Tax Ombudsman - available as PDF.
               </p>
             </div>
@@ -263,7 +270,7 @@ export default function CourtBulletin() {
                 )}
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#C9A84C]" />
               </span>
-              <span className="text-[0.58rem] sm:text-[0.62rem] tracking-[0.24em] uppercase text-[#C9A84C] font-medium">
+              <span className="text-[0.64rem] sm:text-[0.66rem] tracking-[0.24em] uppercase text-[#C9A84C] font-medium">
                 Judgments News
               </span>
             </div>
