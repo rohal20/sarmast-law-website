@@ -41,9 +41,24 @@ function TeamCard({ member, index, active, onSelect }) {
         {num}
       </span>
 
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[rgba(201,168,76,0.3)] flex items-center justify-center mb-4 sm:mb-5 bg-[rgba(201,168,76,0.05)] shrink-0 transition-all duration-500 group-hover:border-[rgba(201,168,76,0.65)] group-hover:shadow-[0_0_24px_rgba(201,168,76,0.2)] group-hover:scale-105">
-        <span className="font-display text-lg sm:text-xl font-light text-[#C9A84C]">{member.initials}</span>
-      </div>
+      {member.photo ? (
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full p-[2px] mb-4 sm:mb-5 shrink-0 transition-transform duration-500 group-hover:scale-[1.03]"
+          style={{ background: 'linear-gradient(135deg, #E8D49A, #C9A84C 45%, rgba(201,168,76,0.25))' }}>
+          <img
+            src={member.photo}
+            alt={`Portrait of ${member.name}`}
+            loading="lazy"
+            decoding="async"
+            width="96"
+            height="96"
+            className="w-full h-full rounded-full object-cover object-top bg-[#0D0C0A] grayscale-[0.15] group-hover:grayscale-0 transition-[filter] duration-500"
+          />
+        </div>
+      ) : (
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[rgba(201,168,76,0.3)] flex items-center justify-center mb-4 sm:mb-5 bg-[rgba(201,168,76,0.05)] shrink-0 transition-all duration-500 group-hover:border-[rgba(201,168,76,0.65)] group-hover:shadow-[0_0_24px_rgba(201,168,76,0.2)] group-hover:scale-105">
+          <span className="font-display text-lg sm:text-xl font-light text-[#C9A84C]">{member.initials}</span>
+        </div>
+      )}
 
       <h3 className="relative z-10 font-display text-[1.2rem] sm:text-[1.35rem] font-normal text-parchment leading-tight mb-1.5 transition-colors duration-300 group-hover:text-[#E8D49A]">{member.name}</h3>
       <p className="relative z-10 text-[0.62rem] sm:text-[0.64rem] tracking-[0.2em] uppercase text-[#C9A84C] mb-3 sm:mb-4">{member.role}</p>

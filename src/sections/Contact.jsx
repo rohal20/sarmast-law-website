@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { MapPin, Phone, Mail, Clock, ArrowRight, ChevronDown } from 'lucide-react'
 import RevealCard from '../components/RevealCard'
 import InquirySuccess from '../components/InquirySuccess'
+import OfficeMap from '../components/OfficeMap'
 import { motion, AnimatePresence } from 'framer-motion'
 import { siteConfig } from '../siteConfig'
 import { readContactPrefill } from '../utils/contactPrefill'
@@ -11,8 +12,8 @@ import { wrapRevealBlock, revealBlock } from '../utils/gsap/text'
 
 const contactDetails = [
   { Icon: MapPin, label: 'Address', value: siteConfig.location.addressLines.join('\n') },
-  { Icon: Phone, label: 'Phone', value: siteConfig.contact.phoneDisplay },
-  { Icon: Mail, label: 'Email', value: siteConfig.contact.email },
+  { Icon: Phone, label: 'Phone', value: siteConfig.contact.phoneDisplay, href: `tel:${siteConfig.contact.phoneE164}` },
+  { Icon: Mail, label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
   { Icon: Clock, label: 'Office Hours', value: siteConfig.contact.hours },
 ]
 
@@ -178,7 +179,7 @@ export default function Contact() {
             Begin Your <em className="italic text-[#C9A84C]">Legal Journey</em><br />With Us Today
           </h2>
           <div className="space-y-5 sm:space-y-6">
-            {contactDetails.map(({ Icon, label, value }) => (
+            {contactDetails.map(({ Icon, label, value, href }) => (
               <div key={label} className="gsap-contact-detail flex items-start gap-3 sm:gap-4">
                 <div className="w-8 h-8 sm:w-9 sm:h-9 border border-[rgba(201,168,76,0.25)] flex items-center justify-center flex-shrink-0 text-[#C9A84C]">
                   <Icon size={14} className="sm:hidden" />
@@ -186,11 +187,16 @@ export default function Contact() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-[0.68rem] sm:text-[0.62rem] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#8A8270] mb-1">{label}</p>
-                  <p className="text-[0.88rem] sm:text-[0.84rem] text-parchment leading-[1.65] whitespace-pre-line break-words">{value}</p>
+                  {href ? (
+                    <a href={href} className="text-[0.88rem] sm:text-[0.84rem] text-parchment leading-[1.65] break-words no-underline hover:text-[#C9A84C] transition-colors">{value}</a>
+                  ) : (
+                    <p className="text-[0.88rem] sm:text-[0.84rem] text-parchment leading-[1.65] whitespace-pre-line break-words">{value}</p>
+                  )}
                 </div>
               </div>
             ))}
           </div>
+          <OfficeMap />
           </div>
         </RevealCard>
 

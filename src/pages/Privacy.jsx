@@ -6,7 +6,7 @@ export default function Privacy() {
     <LegalPage
       title="Privacy Policy"
       subtitle={`This Privacy Policy explains how ${siteConfig.firmName} collects, uses, and protects information provided through this website.`}
-      lastUpdated="May 27, 2026"
+      lastUpdated="November 28, 2026"
       sections={[
         {
           title: 'Information We Collect',
@@ -44,6 +44,11 @@ export default function Privacy() {
               <p>
                 We may share information with trusted service providers who help us operate the website (for example,
                 email delivery or hosting) and only to the extent necessary.
+              </p>
+              <p>
+                Our contact section includes a map provided by Google Maps, which may collect data under Google&apos;s
+                own privacy policy when the map loads. Visitor statistics are collected with Vercel Web Analytics,
+                which does not use cookies.
               </p>
               <p>
                 We may disclose information if required by law or to protect our rights, clients, or the integrity of

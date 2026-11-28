@@ -12,13 +12,15 @@ const links = [
   { label: siteConfig.courtBulletin.navLabel, href: `/#${siteConfig.courtBulletin.sectionId}`, section: siteConfig.courtBulletin.sectionId },
   { label: 'Our Team', href: '/#team', section: 'team' },
   { label: siteConfig.clients.navLabel, href: `/#${siteConfig.clients.sectionId}`, section: siteConfig.clients.sectionId },
+  { label: 'Insights', href: '/insights', section: 'insights' },
   { label: 'Careers', href: '/careers', section: 'careers' },
   { label: 'About', href: '/about', section: 'about' },
   { label: siteConfig.clientJourney.navLabel, href: `/#${siteConfig.clientJourney.sectionId}`, section: siteConfig.clientJourney.sectionId },
   { label: 'Contact', href: '/#contact', section: 'contact' },
 ]
 
-const desktopLinks = [links[0], links[1], links[2], links[4], links[5]]
+// Practice Areas, Results, Our Team, Insights, Careers, About
+const desktopLinks = [links[0], links[1], links[2], links[4], links[5], links[6]]
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -34,6 +36,7 @@ function ExperimentalMenu({ open, onClose, activeSection, location }) {
 
   const isActive = (link) => {
     if (link.href === '/careers') return location.pathname === '/careers'
+    if (link.href === '/insights') return location.pathname.startsWith('/insights')
     if (link.href === '/about') return location.pathname === '/about'
     if (location.pathname !== '/') return false
     return activeSection === link.section

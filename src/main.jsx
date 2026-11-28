@@ -1,6 +1,8 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 // Self-hosted fonts (latin subset) — no render-blocking Google Fonts request
 import '@fontsource/cormorant-garamond/latin-300.css'
 import '@fontsource/cormorant-garamond/latin-400.css'
@@ -16,5 +18,8 @@ import './index.css'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />
+    {/* Cookieless visitor + performance stats (Vercel dashboard → Analytics / Speed Insights) */}
+    <Analytics />
+    <SpeedInsights />
   </React.StrictMode>,
 )

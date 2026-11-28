@@ -208,9 +208,21 @@ function TeamPreview({ members }) {
       {members.map((member, i) => (
         <RevealCard key={member.name} index={i} variant="curtain">
           <div className="group hover-luxe-card border border-[rgba(201,168,76,0.18)] bg-[#0D0C0A] p-5 text-center h-full">
-            <div className="w-12 h-12 mx-auto rounded-full border border-[rgba(201,168,76,0.3)] flex items-center justify-center mb-4 bg-[rgba(201,168,76,0.05)] transition-all duration-500 group-hover:border-[rgba(201,168,76,0.6)] group-hover:shadow-[0_0_20px_rgba(201,168,76,0.15)]">
-              <span className="font-display text-[0.95rem] text-[#C9A84C]">{member.initials}</span>
-            </div>
+            {member.photo ? (
+              <img
+                src={member.photo}
+                alt={`Portrait of ${member.name}`}
+                loading="lazy"
+                decoding="async"
+                width="80"
+                height="80"
+                className="w-20 h-20 mx-auto mb-4 rounded-full object-cover object-top border-2 border-[rgba(201,168,76,0.55)] bg-[#0D0C0A]"
+              />
+            ) : (
+              <div className="w-12 h-12 mx-auto rounded-full border border-[rgba(201,168,76,0.3)] flex items-center justify-center mb-4 bg-[rgba(201,168,76,0.05)] transition-all duration-500 group-hover:border-[rgba(201,168,76,0.6)] group-hover:shadow-[0_0_20px_rgba(201,168,76,0.15)]">
+                <span className="font-display text-[0.95rem] text-[#C9A84C]">{member.initials}</span>
+              </div>
+            )}
             <h3 className="font-display text-[1.05rem] font-light text-parchment leading-snug">{member.name}</h3>
             <p className="mt-1 text-[0.64rem] tracking-[0.16em] uppercase text-[#8A8270]">{member.role}</p>
           </div>

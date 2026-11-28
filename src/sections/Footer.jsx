@@ -64,6 +64,7 @@ export default function Footer() {
               { label: 'Practice Areas', href: '/#practice', section: 'practice' },
               { label: 'About', href: '/about' },
               { label: 'Our Team', href: '/#team', section: 'team' },
+              { label: 'Insights', href: '/insights' },
               { label: 'Careers', href: '/careers' },
               { label: 'Contact', href: '/#contact', section: 'contact' },
             ].map(l => (

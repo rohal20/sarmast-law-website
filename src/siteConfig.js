@@ -11,6 +11,8 @@ export const siteConfig = {
       'Opposite Jang Press, I.I Chundrigar Road',
       'Karachi, Sindh, Pakistan',
     ],
+    // Used for the embedded Google Map and the "Get directions" link.
+    mapQuery: 'Land Mark Plaza, I.I. Chundrigar Road, Karachi, Pakistan',
   },
   contact: {
     phoneDisplay: '021-37121333',
@@ -389,9 +391,13 @@ export const siteConfig = {
       'Constitutional Petitions',
     ],
   },
+  // Attorney photos: put a portrait in /public/team/ (e.g. ajeet-kumar.jpg,
+  // ideally square, ≥ 400×400) and set `photo: '/team/ajeet-kumar.jpg'`.
+  // Cards show the initials until a photo is set.
   team: [
     {
       initials: 'AK',
+      photo: null, // e.g. '/team/ajeet-kumar.jpg'
       name: 'Ajeet Kumar',
       role: 'Advocate High Court',
       spec: "With over 25 years of practice before the courts of Pakistan, and one of the firm's founding pillars. His practice spans the full breadth of Pakistani law - from corporate advisory and taxation to constitutional petitions, NAB proceedings, family matters, banking disputes, labour law, human rights, and intellectual property. Recognised for his command of both courtroom advocacy and out-of-court resolution, he has represented clients across every major court, tribunal, and forum in the country.",
@@ -399,6 +405,7 @@ export const siteConfig = {
     },
     {
       initials: 'SS',
+      photo: null, // e.g. '/team/shanawaz-sahito.jpg'
       name: 'Shanawaz M. Sahito',
       role: 'Advocate High Court',
       spec: 'Strong experience in civil and criminal litigation, constitutional matters, and NAB proceedings. He represents clients across trial and appellate courts, handling bail applications, fundamental rights petitions, and complex multi-forum disputes throughout Pakistan.',
@@ -406,6 +413,7 @@ export const siteConfig = {
     },
     {
       initials: 'NA',
+      photo: null, // e.g. '/team/nadir-hussain-abro.jpg'
       name: 'Nadir Hussain Abro',
       role: 'Advocate High Court',
       spec: 'Practising across taxation, intellectual property, family law, and civil litigation. He advises on income tax matters and departmental proceedings, handles trademark and brand registrations before the IPO, and represents clients in succession, divorce, custody, and civil suits.',
@@ -413,6 +421,7 @@ export const siteConfig = {
     },
     {
       initials: 'RS',
+      photo: null, // e.g. '/team/rochlani-sumair.jpg'
       name: 'Rochlani Sumair',
       role: 'Advocate High Court',
       spec: 'Focused practice in taxation and property law. He represents clients in tax audits, refunds, and appellate proceedings, while also handling title transfers, property disputes, mortgage matters, and real estate due diligence.',
